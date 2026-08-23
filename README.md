@@ -36,4 +36,4 @@ git tag -a zotero-mineru-v15-baseline -m "Freeze Zotero-MinerU v15 manuscript ba
 
 原始数据、商业数据库导出、Word/PDF、压缩包和运行产物不进入 GitHub。它们的来源、版本、日期和复现方法应记录在项目清单中。
 
-远程仓库为 `https://github.com/chuntingkung-ship-it/paper.git`。第一次推送前必须确认远程内容，并只推送本项目明确纳入版本控制的源文件。
+远程仓库为 [`extreme-rain-insurance-city-market-share`](https://github.com/chuntingkung-ship-it/extreme-rain-insurance-city-market-share)。只推送本项目明确纳入版本控制的源文件。
