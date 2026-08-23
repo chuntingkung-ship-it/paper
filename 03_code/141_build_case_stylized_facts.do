@@ -5,7 +5,7 @@ set linesize 255
 set maxvar 30000
 
 * Descriptive case evidence only. Raw and processed inputs are never overwritten.
-local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险"
+local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配"
 local src "`proj'/04_outputs/BOM_长期主回归_预定控制_2005_2024/long_premium_full_controls_analysis.dta"
 local out "`proj'/04_outputs/论文级实证包_极端降雨与财险城市市场份额重配_20260820"
 capture mkdir "`out'"

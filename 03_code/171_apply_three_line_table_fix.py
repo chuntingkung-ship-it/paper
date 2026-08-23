@@ -16,7 +16,7 @@ W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 NS = {"w": W}
 qn = lambda local: f"{{{W}}}{local}"
 
-ROOT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险")
+ROOT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配")
 SRC = ROOT / "05_manuscript/deliverables_20260823_long_authority_rewrite/雨灾之后谁在承保_极端降雨与财险城市市场份额重配_2005-2024_长篇投稿稿.docx"
 OUT = ROOT / "05_manuscript/deliverables_20260823_long_authority_rewrite/雨灾之后谁在承保_极端降雨与财险城市市场份额重配_2005-2024_长篇投稿稿_三线表修正版.docx"
 

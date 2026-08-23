@@ -6,7 +6,7 @@ set linesize 255
 * Independent weather-source robustness.  NASA POWER/MERRA-2 is a city-point
 * measure available locally for 2008--2019; it is not used to define the
 * primary ERA5-Land exposure.
-local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险"
+local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配"
 local src "`proj'/04_outputs/BOM_长期主回归_预定控制_2005_2024/long_premium_full_controls_analysis.dta"
 * Stata does not import gzip streams.  The source is decompressed unchanged
 * into a temporary file before this script is run; raw input remains immutable.

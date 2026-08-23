@@ -3,7 +3,7 @@ clear all
 set more off
 set linesize 255
 
-global ROOT "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险"
+global ROOT "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配"
 global DATA "$ROOT/02_data/processed/全国承保相关极端降雨事件_2008_2019_v1/insurance_return_event_panel_2008_2019.dta"
 global OUT  "$ROOT/04_outputs/BOM_保险股事件研究_20260819"
 

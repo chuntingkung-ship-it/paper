@@ -7,7 +7,7 @@ set maxvar 30000
 * This is a pre-registered stability diagnostic for the exploratory SCF
 * heterogeneity branch. It does not alter the no-interaction insurance
 * baseline and cannot promote SCF to a mechanism.
-local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险"
+local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配"
 local scfraw "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/02_data/raw/上市公司供应链金融指数Stata计算代码2000-2025年/上市公司供应链金融指数Stata计算代码2000-2025年/供应链金融指数（已缩尾已剔除金融STPT）.dta"
 local panel "`proj'/04_outputs/BOM_财险单位保额费率数据闸门_20260819/premium_rate_gate_panel_2019_2024.dta"
 local out "`proj'/04_outputs/BOM_极端降雨与财险保障_供应链金融预定异质性_20260819"

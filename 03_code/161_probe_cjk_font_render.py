@@ -10,7 +10,7 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
 
 
-ROOT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险")
+ROOT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配")
 OUT = ROOT / "05_manuscript" / "deliverables_20260822_authorial_rewrite_v1" / "font_render_probe.docx"
 FONTS = ["Songti SC", "STSong", "SimSong", "FZKai-Z03", "PingFang SC", "Adobe Song Std"]
 

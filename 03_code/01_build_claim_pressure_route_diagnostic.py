@@ -15,7 +15,7 @@ from pathlib import Path
 import pandas as pd
 
 
-PROJECT = Path('/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险')
+PROJECT = Path('/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配')
 PARENT = PROJECT.parent
 INSURANCE = PARENT / '02_data/raw/f25.省级保险收入和支出/省级保险收入和支出.dta'
 RAIN = PARENT / '02_data/processed/NASA_POWER_省级极端降雨暴露_1981_2025_v1/province_year_extreme_rain_exposure.csv.gz'

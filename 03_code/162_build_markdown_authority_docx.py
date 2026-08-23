@@ -4,7 +4,7 @@ from pathlib import Path
 import importlib.util
 import re
 
-ROOT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险")
+ROOT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配")
 # The 2022-08-22 rewrite is the only current manuscript source.  The former
 # path below pointed to the superseded long draft and silently produced an
 # old-paper Word file.

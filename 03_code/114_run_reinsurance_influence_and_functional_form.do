@@ -9,7 +9,7 @@ set maxvar 30000
 * search over main specifications.  The input is the exact analyst file
 * written by 111_run_fixed_portfolio_reinsurance_response.do.
 
-local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险"
+local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配"
 local in "`proj'/04_outputs/BOM_固定地域组合_极端降雨与再保险风险转移_20260820/fixed_portfolio_reinsurance_analysis.dta"
 local out "`proj'/04_outputs/BOM_固定地域组合_极端降雨与再保险风险转移_20260820"
 capture mkdir "`out'"

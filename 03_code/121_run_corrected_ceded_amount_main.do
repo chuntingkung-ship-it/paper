@@ -11,7 +11,7 @@ set maxvar 30000
 * recorded as a decimal-place data error rather than winsorised.  This rule is
 * set from the reporting identity, before examining coefficients.
 
-local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险"
+local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配"
 local root "/Users/klause/Desktop/科研任务/极端降雨与子公司退出"
 local in "`proj'/04_outputs/BOM_固定地域组合_再保险全国保费分母审计_20260820/reinsurance_national_denominator_analysis.dta"
 local reins "`root'/02_data/raw/保险数据/各保险公司再保险业务统计表/各保险公司再保险业务统计表.xlsx"

@@ -19,7 +19,7 @@ import pandas as pd
 import xarray as xr
 
 
-PROJECT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险")
+PROJECT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配")
 RAW = PROJECT / "02_data/raw/ERA5_Land_CDS_省域面积加权小时降水_v1"
 WEIGHTS = PROJECT / "02_data/processed/ERA5_Land_省域面积权重_v1/province_era5_land_grid_geographic_area_weights.csv.gz"
 WEIGHT_MANIFEST = PROJECT / "02_data/processed/ERA5_Land_省域面积权重_v1/area_weight_manifest.json"

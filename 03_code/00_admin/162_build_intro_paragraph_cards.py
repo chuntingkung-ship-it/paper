@@ -11,7 +11,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path('/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险')
+ROOT = Path('/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配')
 PACK_DIR = ROOT / '05_evidence' / 'paragraph_cards_20260821'
 OUT = PACK_DIR
 MINERU_ROOT = Path('/Users/klause/Library/Application Support/mineru_workflow/outputs/zotero')

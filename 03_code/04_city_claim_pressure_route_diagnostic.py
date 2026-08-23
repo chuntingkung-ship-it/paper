@@ -17,7 +17,7 @@ import pandas as pd
 from scipy.stats import t as student_t
 
 
-PROJECT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险")
+PROJECT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配")
 INSURANCE = PROJECT / "02_data/processed/INSD_财险Stata中间层_v1/insd_property_city_2005_2024_analysis_candidate_v1.dta"
 RAIN = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/02_data/processed/NASA_POWER_城市极端降雨暴露_v1/city_year_rain_exposure.csv.gz")
 OUT_DATA = PROJECT / "02_data/processed/公司城市财险赔付压力_route_diagnostic_v1"

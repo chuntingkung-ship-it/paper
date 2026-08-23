@@ -5,7 +5,7 @@ set seed 20260818
 
 * This file is an estimation template. It refuses to run as a formal result
 * until the city-area-weighted weather gate and accounting audits are marked pass.
-global PROJECT "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险"
+global PROJECT "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配"
 global PANEL "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/02_data/processed/财险公司城市业务配置面板_v1/city_insurer_allocation_panel_preweather.dta"
 global WEATHER "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/02_data/processed/ERA5_Land_城市面积加权_extreme_rain_v1/city_year_extreme_rain.dta"
 global OUT "$PROJECT/04_outputs/公司城市业务配置_主回归与异质性_v1"

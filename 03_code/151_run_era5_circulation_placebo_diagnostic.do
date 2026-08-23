@@ -4,7 +4,7 @@ set more off
 set linesize 255
 
 * Exclusion/anticipation diagnostic only. No 2SLS and no main-result update.
-local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险"
+local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配"
 local city_panel "`proj'/04_outputs/BOM_长期主回归_预定控制_2005_2024/long_premium_full_controls_analysis.dta"
 local circ "`proj'/02_data/processed/ERA5_环流IV_城市降雨_v1/era5_circulation_city_year_candidate_1981_2024.csv"
 local out "`proj'/04_outputs/causal_iv_route_diagnostic_20260821"

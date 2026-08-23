@@ -8,7 +8,7 @@ set linesize 255
 * a search for a preferred main result. It keeps the full pre-shock controls,
 * FE, and two-way clustering used in the long-panel specification wherever
 * the outcome is at the company-city level.
-local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险"
+local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配"
 local src "`proj'/04_outputs/BOM_长期主回归_预定控制_2005_2024/long_premium_full_controls_analysis.dta"
 local out "`proj'/04_outputs/BOM_关系连续性与记录生成审计_20260820"
 capture mkdir "`out'"

@@ -7,8 +7,8 @@ set linesize 255
 * The sample excludes any parent-subsidiary-year group whose multiplicity is not one;
 * no duplicate record is collapsed, and no absent accounting value is treated as zero.
 local raw "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/02_data/raw/1522 2023-2012上市公司企业子公司地理位置及加班数据/2012～2023年上市公司子公司基本信息.dta"
-local weather "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险/02_data/processed/ERA5_Land_城市极端降雨_1981_2024_v4/era5_land_city_year_extreme_rain_1981_2024.csv"
-local out "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险/04_outputs/BOM_子公司实际经营地极端降雨_路线筛选_20260820"
+local weather "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配/02_data/processed/ERA5_Land_城市极端降雨_1981_2024_v4/era5_land_city_year_extreme_rain_1981_2024.csv"
+local out "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配/04_outputs/BOM_子公司实际经营地极端降雨_路线筛选_20260820"
 capture mkdir "`out'"
 log using "`out'/screen.log", text replace
 

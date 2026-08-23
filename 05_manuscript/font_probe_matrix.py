@@ -4,7 +4,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 
-OUT = '/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险/05_manuscript/font_probe_matrix.docx'
+OUT = '/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配/05_manuscript/font_probe_matrix.docx'
 fonts = ['Arial Unicode MS', 'SimSong', 'Songti SC', 'STSong', 'LXGW WenKai', 'FZFangSong-Z02', 'Adobe Fangsong Std', 'Source Han Serif TC VF']
 doc = Document()
 for name in fonts:

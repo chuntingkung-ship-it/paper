@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-PROJECT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险")
+PROJECT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配")
 RAW = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/02_data/raw/new/1693 全国省市县暴雨数据集(2001-2019)")
 OUT = PROJECT / "02_data/processed/PPData_城市暴雨_路线诊断_v1"
 EVIDENCE = PROJECT / "05_evidence/数据路线审计_20260821"

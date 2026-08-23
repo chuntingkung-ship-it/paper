@@ -4,7 +4,7 @@ set more off
 set linesize 255
 
 local root "/Users/klause/Desktop/科研任务/极端降雨与子公司退出"
-local proj "`root'/07_财险赔付风险"
+local proj "`root'/极端降雨与财险城市市场份额重配"
 local out "`proj'/04_outputs/BOM_理赔压力数据闸门_20260820"
 cap mkdir "`out'"
 log using "`out'/city_claims_pressure_data_audit.log", text replace

@@ -9,7 +9,7 @@ set maxvar 30000
 * intensity outside [0,1] may reveal an Excel-unit, reporting-scope, or merge
 * mismatch and cannot be repaired by winsorisation.
 
-local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险"
+local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配"
 local root "/Users/klause/Desktop/科研任务/极端降雨与子公司退出"
 local reins "`root'/02_data/raw/保险数据/各保险公司再保险业务统计表/各保险公司再保险业务统计表.xlsx"
 local national "`proj'/02_data/processed/INSD_财险Stata中间层_v1/insd_property_national_2008_2023_analysis_candidate_v1.dta"

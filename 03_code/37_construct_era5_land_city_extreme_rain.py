@@ -21,7 +21,7 @@ import pandas as pd
 import xarray as xr
 
 
-PROJECT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险")
+PROJECT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配")
 # Use the duplicate-free 300-city candidate analysis sample as the explicit
 # population for this weather contract. The raw staging file contains 371
 # city keys, including 71 cities without an audited polygon/grid match.

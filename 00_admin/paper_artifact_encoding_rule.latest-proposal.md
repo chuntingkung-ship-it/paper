@@ -2,7 +2,7 @@
 
 - Project: `extreme-rain-insurance-city-market-share-reallocation`
 - Stage: `writing`
-- Evidence: `/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险/04_outputs/00_replication_environment_20260821/Table_case_stylized_facts_utf8_audit.md`
+- Evidence: `/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配/04_outputs/00_replication_environment_20260821/Table_case_stylized_facts_utf8_audit.md`
 - Status: `pending`
 
 ## Observation

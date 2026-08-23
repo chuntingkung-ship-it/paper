@@ -8,7 +8,7 @@ from pathlib import Path
 import importlib.util
 from PIL import Image
 
-ROOT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险")
+ROOT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配")
 SRC = ROOT / "05_manuscript/rewrite_20260823_glm_v14/01_全文修订稿_v14.md"
 OUTDIR = ROOT / "05_manuscript/deliverables_20260823_final_v14"
 OUT = OUTDIR / "极端降雨与城市财险承保关系调整_投稿修订稿v14.docx"

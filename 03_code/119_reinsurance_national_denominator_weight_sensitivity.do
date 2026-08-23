@@ -8,7 +8,7 @@ set maxvar 30000
 * All three base years predate the common 2010--2023 estimation window.  This
 * is a pre-declared construct check, not a search over years for significance.
 
-local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险"
+local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配"
 local src "`proj'/04_outputs/BOM_长期主回归_预定控制_2005_2024/long_premium_full_controls_analysis.dta"
 local in "`proj'/04_outputs/BOM_固定地域组合_再保险全国保费分母审计_20260820/reinsurance_national_denominator_analysis.dta"
 local out "`proj'/04_outputs/BOM_固定地域组合_再保险全国保费分母审计_20260820"

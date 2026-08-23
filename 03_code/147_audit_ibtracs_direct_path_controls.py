@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 from scipy.spatial import cKDTree
 
-PROJECT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险")
+PROJECT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配")
 RAW = PROJECT / "02_data/raw/IBTrACS_v04r01_since1980_20260821/ibtracs.since1980.list.v04r01.csv"
 CITY_FILE = PROJECT / "02_data/processed/ERA5_Land_城市面积权重_v1/city_era5_land_grid_area_weights.csv.gz"
 OUT = PROJECT / "04_outputs/causal_iv_route_diagnostic_20260821"

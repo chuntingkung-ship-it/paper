@@ -19,7 +19,7 @@ from shapely.geometry import box, shape
 from shapely.ops import unary_union
 
 
-PROJECT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险")
+PROJECT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配")
 INSURANCE = PROJECT / "02_data/processed/INSD_财险Stata中间层_v1/insd_property_city_2005_2024_analysis_candidate_v1.dta"
 RAW = PROJECT / "02_data/raw/Aliyun_DataV_中国地级市边界_20260817"
 OUT = PROJECT / "02_data/processed/ERA5_Land_城市面积权重_v1"

@@ -2,7 +2,7 @@
 
 - Project: `extreme-rain-property-insurer-reinsurance`
 - Stage: `analysis`
-- Evidence: `/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险/04_outputs/BOM_固定地域组合_再保险分出金额_一致性修正_20260820/control_set_audit_registry.txt`
+- Evidence: `/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配/04_outputs/BOM_固定地域组合_再保险分出金额_一致性修正_20260820/control_set_audit_registry.txt`
 - Status: `pending`
 
 ## Observation

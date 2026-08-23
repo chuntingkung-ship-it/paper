@@ -1,6 +1,6 @@
 {
   "schema": "legal-paper-acquisition.mineru_queue.v1",
-  "input": "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险/01_研究设计/2026-08-19_保险核心文献_MinerU增量清单.json",
+  "input": "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配/01_研究设计/2026-08-19_保险核心文献_MinerU增量清单.json",
   "items": [
     {
       "doi": "10.1007/s11166-006-0171-z",

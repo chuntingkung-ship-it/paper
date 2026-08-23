@@ -1,7 +1,7 @@
 #!/bin/zsh
 set -euo pipefail
 
-PROJECT="/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险"
+PROJECT="/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配"
 RAW="$PROJECT/02_data/raw/ERA5_Land_CDS_省域面积加权小时降水_v1"
 PY="/opt/anaconda3/bin/python3"
 CONSTRUCTOR="$PROJECT/03_code/14_construct_era5_land_regulatory_region_extreme_rain.py"

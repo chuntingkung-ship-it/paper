@@ -17,7 +17,7 @@ from datetime import date
 from pathlib import Path
 
 
-ROOT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险")
+ROOT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配")
 RUN = ROOT / "00_admin/acquisition/20260819-201102-insurance-event-returns-pilot-csmar"
 RAW = RUN / "raw/public_tencent_daily"
 OUT = ROOT / "02_data/processed/保险股日行情_腾讯公开接口_2007_2019_v1"

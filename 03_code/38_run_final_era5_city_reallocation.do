@@ -7,7 +7,7 @@ set maxvar 30000
 * Authoritative estimation entrypoint.  It intentionally imports the audited
 * ERA5-Land city panel rather than reusing the diagnostic NASA/MERRA variables
 * embedded in the business file.
-local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险"
+local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配"
 local data "`proj'/02_data/processed/公司城市财险业务配置_route_diagnostic_v1/insurer_city_premium_rain_route_diagnostic_2008_2019_v1.dta"
 local rain "`proj'/02_data/processed/ERA5_Land_城市极端降雨_1981_2024_v2"
 local out "`proj'/04_outputs/BOM_Stata正式ERA5_20260819"

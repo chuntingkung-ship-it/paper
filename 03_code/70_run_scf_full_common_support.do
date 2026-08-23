@@ -3,8 +3,8 @@ clear all
 set more off
 set linesize 255
 local raw "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/02_data/raw/上市公司供应链金融指数Stata计算代码2000-2025年/上市公司供应链金融指数Stata计算代码2000-2025年"
-local weather "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险/02_data/processed/ERA5_Land_城市极端降雨_1981_2024_v4/era5_land_city_year_extreme_rain_1981_2024.csv"
-local out "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险/04_outputs/BOM_极端降雨与供应链金融_20260819"
+local weather "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配/02_data/processed/ERA5_Land_城市极端降雨_1981_2024_v4/era5_land_city_year_extreme_rain_1981_2024.csv"
+local out "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配/04_outputs/BOM_极端降雨与供应链金融_20260819"
 log using "`out'/scf_full_common_support.log", text replace
 tempfile wx
 import delimited using "`weather'", varnames(1) encoding(UTF-8) clear

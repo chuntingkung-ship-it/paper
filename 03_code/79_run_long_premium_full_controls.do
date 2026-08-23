@@ -7,7 +7,7 @@ set maxvar 30000
 * Purpose: the 2005--2024 paper-level premium specification.  All controls
 * are measured at t-2, so they predate the t-1 rainfall exposure.  Missing
 * company-city-year records are never converted to zero business.
-local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险"
+local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配"
 local panel "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/02_data/processed/财险公司城市业务配置面板_v1/city_insurer_allocation_panel_preweather.dta"
 local rain "`proj'/02_data/processed/ERA5_Land_城市极端降雨_1981_2024_v4/era5_land_city_year_extreme_rain_1981_2024.csv"
 local out "`proj'/04_outputs/BOM_长期主回归_预定控制_2005_2024"

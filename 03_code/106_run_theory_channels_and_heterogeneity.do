@@ -6,7 +6,7 @@ set maxvar 30000
 
 * Theory-led tests for the local competitive reallocation interpretation.
 * Baseline remains a direct rainfall term. Interactions appear only here.
-local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险"
+local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配"
 local src "`proj'/04_outputs/BOM_长期主回归_预定控制_2005_2024/long_premium_full_controls_analysis.dta"
 local reins "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/02_data/raw/保险数据/各保险公司再保险业务统计表/各保险公司再保险业务统计表.xlsx"
 local out "`proj'/04_outputs/BOM_机制异质性重构_20260820"

@@ -4,7 +4,7 @@ set more off
 set linesize 255
 set maxvar 30000
 
-local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险"
+local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配"
 local src "`proj'/04_outputs/BOM_财险单位保额费率数据闸门_20260819/premium_rate_gate_panel_2019_2024.dta"
 local out "`proj'/04_outputs/BOM_极端降雨与财险组合平均费率_20260819"
 capture mkdir "`out'"

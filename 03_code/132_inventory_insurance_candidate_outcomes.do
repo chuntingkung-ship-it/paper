@@ -6,7 +6,7 @@ set linesize 255
 * Read-only schema inventory.  This does not create an empirical result or
 * recode missing business records.  It exposes which economic objects are
 * actually observable before any new question is proposed.
-local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险"
+local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配"
 local datadir "`proj'/02_data/processed/INSD_财险Stata中间层_v1"
 local out "`proj'/04_outputs/BOM_本地保险数据对象盘点_20260820"
 capture mkdir "`out'"

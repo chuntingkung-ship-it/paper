@@ -9,7 +9,7 @@ submission candidate.
 from pathlib import Path
 import importlib.util
 
-ROOT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险")
+ROOT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配")
 OUTDIR = ROOT / "05_manuscript/deliverables_20260822_three_line_final"
 OUT = OUTDIR / "雨灾之后谁在承保_极端降雨与财险城市市场份额重配_2005-2024_三线表正式版.docx"
 

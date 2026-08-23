@@ -5,7 +5,7 @@ set linesize 255
 
 * Diagnostic only: determine whether NASA/ERA5 disagreement arises from keys,
 * coverage, or genuinely different annual extreme-rain signals. No outcomes.
-local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险"
+local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配"
 local era5 "`proj'/02_data/processed/ERA5_Land_城市极端降雨_1981_2024_v4/era5_land_city_year_extreme_rain_1981_2024.csv"
 local nasa "/private/tmp/nasa_power_city_year_rain_exposure.csv"
 local out "`proj'/04_outputs/BOM_长期主回归_预定控制_2005_2024"

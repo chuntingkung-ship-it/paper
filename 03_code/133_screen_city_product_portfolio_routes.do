@@ -5,7 +5,7 @@ set linesize 255
 
 * Candidate-route screen only.  Each row is a reported insurer-province-city-year
 * observation.  No missing product entry is interpreted as a zero product share.
-local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险"
+local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配"
 local raw "`proj'/02_data/processed/INSD_财险Stata中间层_v1/insd_property_city_2005_2024_analysis_candidate_v1.dta"
 local weather "`proj'/02_data/processed/ERA5_Land_城市极端降雨_1981_2024_v4/era5_land_city_year_extreme_rain_1981_2024.csv"
 local out "`proj'/04_outputs/BOM_城市险种组合_路线筛选_20260820"

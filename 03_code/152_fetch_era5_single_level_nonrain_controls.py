@@ -16,7 +16,7 @@ from pathlib import Path
 from cads_api_client import ApiClient
 import xarray as xr
 
-PROJECT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险")
+PROJECT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配")
 RAW = PROJECT / "02_data/raw/ERA5_single_level_nonrain_controls_monthly_2008_2024"
 AREA = [40.0, 100.0, 20.0, 130.0]  # north, west, south, east; bounded China/upstream domain
 DATASET = "reanalysis-era5-single-levels-monthly-means"

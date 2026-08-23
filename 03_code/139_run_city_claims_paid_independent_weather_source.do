@@ -9,7 +9,7 @@ set linesize 255
 * provider/grid construction on the common 2009--2019 support.
 
 local root "/Users/klause/Desktop/科研任务/极端降雨与子公司退出"
-local proj "`root'/07_财险赔付风险"
+local proj "`root'/极端降雨与财险城市市场份额重配"
 local base "`proj'/04_outputs/BOM_城市赔款支出基准回归_20260820/frozen_baseline_analysis_sample.dta"
 local nasa_gz "`root'/02_data/processed/NASA_POWER_城市极端降雨暴露_v1/city_year_rain_exposure.csv.gz"
 local out "`proj'/04_outputs/BOM_城市赔款支出独立天气源_20260820"

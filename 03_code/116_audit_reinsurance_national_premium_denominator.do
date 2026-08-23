@@ -10,7 +10,7 @@ set maxvar 30000
 * matched company-level national property-insurance premium from the INSD
 * national table (2008--2023).  No city record is treated as zero.
 
-local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险"
+local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配"
 local root "/Users/klause/Desktop/科研任务/极端降雨与子公司退出"
 local src "`proj'/04_outputs/BOM_长期主回归_预定控制_2005_2024/long_premium_full_controls_analysis.dta"
 local reins "`root'/02_data/raw/保险数据/各保险公司再保险业务统计表/各保险公司再保险业务统计表.xlsx"

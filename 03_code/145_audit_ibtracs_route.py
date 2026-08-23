@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 from scipy.spatial import cKDTree
 
-PROJECT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险")
+PROJECT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配")
 TRIAGE = PROJECT / "02_data/acquisition/IBTrACS_台风路径因果IV_20260821/metadata_triage.json"
 OUT = PROJECT / "04_outputs/causal_iv_route_diagnostic_20260821"
 RAW = PROJECT / "02_data/raw"

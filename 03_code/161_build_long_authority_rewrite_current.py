@@ -9,7 +9,7 @@ an explicit rollback artifact.
 from pathlib import Path
 import importlib.util
 
-ROOT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险")
+ROOT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配")
 builder_path = ROOT / "03_code/160_build_manuscript_docx.py"
 spec = importlib.util.spec_from_file_location("manuscript_builder", builder_path)
 builder = importlib.util.module_from_spec(spec)

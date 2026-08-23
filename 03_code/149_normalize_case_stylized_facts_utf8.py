@@ -14,7 +14,7 @@ import hashlib
 from pathlib import Path
 
 
-PROJECT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险")
+PROJECT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配")
 SOURCE = PROJECT / "04_outputs/论文级实证包_极端降雨与财险城市市场份额重配_20260820/Table_case_stylized_facts.csv"
 OUT_DIR = PROJECT / "04_outputs/00_replication_environment_20260821"
 TARGET = OUT_DIR / "Table_case_stylized_facts_utf8.csv"

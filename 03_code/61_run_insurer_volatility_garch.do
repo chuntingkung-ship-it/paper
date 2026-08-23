@@ -3,8 +3,8 @@ clear all
 set more off
 set linesize 255
 
-local data "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险/02_data/processed/全国承保相关极端降雨事件_2008_2019_v1/insurance_return_event_panel_2008_2019.dta"
-local out "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险/04_outputs/BOM_保险股波动率_20260819"
+local data "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配/02_data/processed/全国承保相关极端降雨事件_2008_2019_v1/insurance_return_event_panel_2008_2019.dta"
+local out "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配/04_outputs/BOM_保险股波动率_20260819"
 capture mkdir "`out'"
 
 log using "`out'/insurer_volatility_garch.log", text replace

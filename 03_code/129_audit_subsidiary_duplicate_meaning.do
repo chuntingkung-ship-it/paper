@@ -4,7 +4,7 @@ set more off
 set linesize 255
 
 local raw "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/02_data/raw/1522 2023-2012上市公司企业子公司地理位置及加班数据/2012～2023年上市公司子公司基本信息.dta"
-local out "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险/04_outputs/BOM_子公司经营活动候选数据审计_20260820"
+local out "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配/04_outputs/BOM_子公司经营活动候选数据审计_20260820"
 log using "`out'/duplicate_meaning_audit.log", text replace
 
 use "`raw'", clear

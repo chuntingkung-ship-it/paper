@@ -3,7 +3,7 @@ clear all
 set more off
 
 local raw "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/02_data/raw/上市公司供应链金融指数Stata计算代码2000-2025年/上市公司供应链金融指数Stata计算代码2000-2025年"
-local out "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险/04_outputs/BOM_供应链金融指标审计_20260819"
+local out "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配/04_outputs/BOM_供应链金融指标审计_20260819"
 capture mkdir "`out'"
 
 log using "`out'/supply_chain_finance_index_audit.log", text replace

@@ -2,7 +2,7 @@
 
 - Project: `extreme-rain-insurance-city-market-share-reallocation`
 - Stage: `data`
-- Evidence: `/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险/02_data/acquisition/cma_city_rain_20260820/feasibility_screen.json`
+- Evidence: `/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配/02_data/acquisition/cma_city_rain_20260820/feasibility_screen.json`
 - Status: `pending`
 
 ## Observation

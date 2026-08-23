@@ -19,7 +19,7 @@ from shapely import make_valid
 from shapely.geometry import box, shape
 
 
-PROJECT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险")
+PROJECT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配")
 RAW = PROJECT / "02_data/raw/Aliyun_DataV_中国省级行政边界_20260817"
 OUT = PROJECT / "02_data/processed/ERA5_Land_省域面积权重_v1"
 INSURANCE = PROJECT.parent / "02_data/raw/f25.省级保险收入和支出/省级保险收入和支出.dta"

@@ -24,7 +24,7 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Inches, Pt, RGBColor
 
 
-ROOT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险")
+ROOT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配")
 MANUSCRIPT = ROOT / "05_manuscript" / "02_manuscript_authorial_rewrite_v2.md"
 RESULTS = ROOT / "04_outputs" / "论文级实证包_极端降雨与财险城市市场份额重配_20260820"
 OUTDIR = ROOT / "05_manuscript" / "deliverables_20260822_authorial_rewrite_v2"

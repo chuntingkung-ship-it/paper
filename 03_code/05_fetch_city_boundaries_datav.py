@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 
-OUT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险/02_data/raw/Aliyun_DataV_中国地级市边界_20260817")
+OUT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配/02_data/raw/Aliyun_DataV_中国地级市边界_20260817")
 BASE = "https://geo.datav.aliyun.com/areas_v3/bound/{code}_full.json"
 PROVINCES = [
     110000, 120000, 130000, 140000, 150000, 210000, 220000, 230000, 310000, 320000,

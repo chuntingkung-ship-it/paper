@@ -3,7 +3,7 @@ clear all
 set more off
 set seed 20260818
 
-global PROJECT "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险"
+global PROJECT "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配"
 global DATA "$PROJECT/02_data/processed/财险公司省级业务配置面板_2005_2024_v3/insurer_province_year_panel_2005_2024_v1.dta"
 global OUT "$PROJECT/04_outputs/公司省级业务配置_p99控制变量诊断_v1"
 capture mkdir "$OUT"

@@ -9,7 +9,7 @@ set linesize 255
 * are outcome decompositions, not a substitute for the baseline outcome.
 
 local root "/Users/klause/Desktop/科研任务/极端降雨与子公司退出"
-local proj "`root'/07_财险赔付风险"
+local proj "`root'/极端降雨与财险城市市场份额重配"
 local base "`proj'/04_outputs/BOM_城市赔款支出基准回归_20260820/frozen_baseline_analysis_sample.dta"
 local panel "`root'/02_data/processed/财险公司城市业务配置面板_v1/city_insurer_allocation_panel_preweather.dta"
 local out "`proj'/04_outputs/BOM_城市赔款支出合同传导分解_20260820"

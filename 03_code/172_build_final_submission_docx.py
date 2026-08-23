@@ -23,7 +23,7 @@ from pathlib import Path
 import importlib.util
 import re
 
-ROOT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险")
+ROOT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配")
 SRC = ROOT / "05_manuscript/06_manuscript_final_submission_20260822.md"
 OUTDIR = ROOT / "05_manuscript/deliverables_20260822_final_submission"
 OUT = OUTDIR / "雨灾之后谁在承保_极端降雨与财险城市市场份额重配_2005-2024_投稿终稿.docx"

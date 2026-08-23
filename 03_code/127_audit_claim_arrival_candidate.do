@@ -5,7 +5,7 @@ set linesize 255
 
 * Candidate B only: data-contract audit, not a result-producing model.
 local root "/Users/klause/Desktop/科研任务/极端降雨与子公司退出"
-local proj "`root'/07_财险赔付风险"
+local proj "`root'/极端降雨与财险城市市场份额重配"
 local out "`proj'/04_outputs/BOM_理赔案件候选数据审计_20260820"
 capture mkdir "`out'"
 capture log close _all

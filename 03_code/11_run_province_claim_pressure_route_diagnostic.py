@@ -18,7 +18,7 @@ import pandas as pd
 import statsmodels.formula.api as smf
 
 
-PROJECT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险")
+PROJECT = Path("/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配")
 INPUT = PROJECT / "02_data/processed/省级财险赔付压力面板_route_diagnostic_v1/province_year_claim_pressure_analysis_sample_2008_2024.csv.gz"
 OUT = PROJECT / "04_outputs/省级财险赔付压力_路线诊断基准回归_v1"
 

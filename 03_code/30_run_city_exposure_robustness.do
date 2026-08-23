@@ -3,7 +3,7 @@ clear all
 set more off
 set linesize 255
 set maxvar 30000
-local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险"
+local proj "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/极端降雨与财险城市市场份额重配"
 local out "`proj'/04_outputs/BOM_Stata试错_20260819"
 log using "`out'/city_exposure_robustness.log", text replace
 
