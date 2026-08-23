@@ -1,0 +1,2 @@
+﻿doi,published,title,status,file_status,standard_status,result_evidence,reason,pdf_path,pdf_url,diagnostic_path,next_action,size_bytes,text_length,verified_match,publisher,suggested_paths
+10.3386/w32625,,,missing,missing,unsupported_publisher,not_verified,publisher_auto_inference_failed,,,,add_or_update_publisher_profile_before_retry,0,0,False,unknown,"['add_publisher_profile', 'oa_retry', 'library_resolver', 'ill_request']"

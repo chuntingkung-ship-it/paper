@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "status": "candidate_first_stage_relevance_pass_exclusion_and_direct_paths_pending",
+  "dataset": "reanalysis-era5-pressure-levels",
+  "title": "ERA5 hourly data on pressure levels from 1940 to present",
+  "official_catalogue_url": "https://cds.climate.copernicus.eu/api/catalogue/v1/collections/reanalysis-era5-pressure-levels",
+  "official_dataset_url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-pressure-levels?tab=overview",
+  "doi": "10.24381/cds.bd0915c6",
+  "access_date": "2026-08-21",
+  "verified_facts": {
+    "temporal": "1940-present",
+    "spatial": "global",
+    "grid": "0.25 degree regular lat-lon regridded product",
+    "frequency": "hourly estimates",
+    "license": "CC-BY-4.0",
+    "access": "free access subject to applicable licence and terms"
+  },
+  "candidate_variables": [
+    {"short_name": "u", "level": 850, "role": "zonal wind / moisture transport"},
+    {"short_name": "v", "level": 850, "role": "meridional wind / moisture transport"},
+    {"short_name": "q", "level": 850, "role": "specific humidity / moisture transport"},
+    {"short_name": "z", "level": 500, "role": "geopotential / circulation state"}
+  ],
+  "loading_window": "1981-2007 only",
+  "instrument_window": "2008-2024",
+  "unresolved": [
+    "account/API request success and quota",
+    "current variable short-name, unit and level schema",
+    "city polygon/upstream aggregation and hash",
+    "direct paths through temperature, wind, agriculture, transport and typhoon activity",
+    "API smoke request returned HTTP 405; current retrieve endpoint/method needs official user-guide reconciliation"
+  ],
+  "minimum_next_step": "one small API request for one rainy-season window and two pressure levels; verify raw file, units, grid, time basis, coverage and SHA-256 before expanding",
+  "probe_manifest": "02_data/raw/ERA5_pressure_level_circulation_probe_20260821/acquisition_manifest.json",
+  "monthly_probe_manifest": "02_data/raw/ERA5_pressure_level_circulation_monthly_1981_2024_probe_20260821/acquisition_manifest.json",
+  "monthly_probe": {"time_count": 528, "time_start": "1981-01-01T00:00:00", "time_end": "2024-12-01T00:00:00", "bytes": 83255040, "sha256": "f8425d98845b878b10b2bd0a29d947bfd3928e097257e219f9198e9022f450ed"},
+  "probe_parsed_metadata": {
+    "variables": {"z": "m**2 s**-2", "u": "m s**-1", "v": "m s**-1", "q": "kg kg**-1"},
+    "levels_hpa": [500, 850],
+    "grid": "0.25 degree; 81x121 over 40N-20N, 100E-130E"
+  },
+  "audit_artifact": "00_admin/audit/era5_pressure_level_route_triage_20260821.md"
+  ,"loading_first_stage_audit": "00_admin/audit/era5_circulation_loading_first_stage_followup_20260821.md"
+  ,"first_stage": {"current_f": 40.7181, "lagged_f": 34.0770, "n_current": 5916, "n_lagged": 5579}
+}

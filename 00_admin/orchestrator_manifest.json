@@ -1,0 +1,514 @@
+{
+  "schema_version": 1,
+  "project_slug": "extreme-rain-insurance-city-market-share-reallocation",
+  "literature_authority_policy": {
+    "source": "user-established Zotero/MinerU authority-journal rule",
+    "exclusions": [
+      "MDPI journals and articles"
+    ],
+    "operational_rule": "Do not retrieve, cite, use as a model precedent, or add to Zotero for this project. Supplement only with verified full-text papers that meet the user's existing authority-journal criteria."
+  },
+  "execution_goal": {
+    "artifact": "00_admin/target_execution_contract_20260821.md",
+    "purpose": "Run a Zotero-MinerU-first, BOM-gated, reproducible and multi-agent research workflow grown from the user's research practice.",
+    "primary_writing_skill": "zotero-mineru-rag",
+    "design_gate": "bom",
+    "writing_source_priority": {
+      "positive_source": "zotero-mineru-rag",
+      "design_and_audit_constraint": "bom",
+      "rule": "BOM may constrain question, estimand, data, identification, stopping and rollback; it may not supply positive manuscript wording, section architecture, table presentation or result prose. Those must be grounded in cross-journal Chinese authority full texts retrieved and audited through Zotero-MinerU."
+    },
+    "execution_and_qa": [
+      "stata-toolkit",
+      "stata-replication",
+      "stata-publication-qa"
+    ],
+    "coordination": "goal-audit + mineru-evidence + stata-qa + primary-agent integration",
+    "status": "active"
+  },
+  "historical_route_policy": {
+    "active_route_overrides": [
+      "00_admin/target_execution_contract_20260821.md",
+      "00_admin/orchestrator_manifest.json",
+      "04_outputs/论文级实证包_极端降雨与财险城市市场份额重配_20260820/final_result_registry.json"
+    ],
+    "historical_only_patterns": [
+      "子公司退出",
+      "监管地区",
+      "区域业务强度",
+      "再保险",
+      "供应链金融",
+      "保障数量调整"
+    ],
+    "rule": "Historical route artifacts remain auditable but cannot be selected as the active research question, main outcome, or writing evidence."
+  },
+  "created_at": "2026-08-19T23:30:00+08:00",
+  "research_question": {
+    "title": "极端降雨与财险城市市场份额重配",
+    "question": "在既有保险公司—城市财险业务关系中，上一年度极端降雨是否改变下一年度该公司在城市内的保费份额，而不是扩张城市保险市场总量？",
+    "language": "zh",
+    "journal_benchmark": [
+      "金融研究",
+      "财贸经济",
+      "Journal of Risk and Uncertainty",
+      "Journal of Risk and Insurance"
+    ],
+    "observation_unit": "insurance company-city-year",
+    "outcome": "log company-city city-premium share (main); log company-city premium and city-total premium are discriminating outcomes; claims and insured amount are support diagnostics",
+    "exposure": "ERA5-Land city P99 extreme-rain days lagged one year",
+    "main_sample_window": "2005-2024; frozen and independent of any IV candidate coverage",
+    "estimand": "conditional average causal change in next-year city-premium share within an existing insurer-city relationship under weather-shock conditional exogeneity; not exit, pure supply, pure demand, or contract-level pricing",
+    "primary_identification": "lagged realized extreme-rain shock with explicit conditional-exogeneity assumption and falsification/boundary tests; external IV is an enhancement route for measurement error or residual common shocks, not a prerequisite for addressing premium-to-rain reverse causality",
+    "fallback_boundary": "Retain a measurement-bounded city-level association if CMA or macro expansion routes fail; do not change the observation unit to rescue significance."
+  },
+  "control_policy": {
+    "main_specification_rule": "The paper's main regression must include the pre-specified pre-shock control set, fixed effects, and two-way clustered standard errors. An unadjusted specification is descriptive only and may not be the main result.",
+    "core_controls": [
+      "t-2 insurer-city log insured amount: pre-shock relationship scale and persistence",
+      "t-2 insurer-city log composite premium rate: pre-shock underwriting terms",
+      "t-2 city log observed insured-amount total: local market scale",
+      "t-2 city insured-amount HHI: local market structure",
+      "t-2 city P99 extreme-rain days: persistent local rainfall risk"
+    ],
+    "fixed_effects_and_inference": "insurer-city FE, insurer-year FE, province-year FE; standard errors clustered by city and insurer",
+    "admissible_flexibility": "Add a verified city-year macro block (economic scale, population/activity, and reconstruction investment) only after source, timing, merge coverage and collinearity with fixed effects are audited. Report its effect on the same common-support sample as an expanded-control specification.",
+    "excluded_from_baseline": [
+      "contemporaneous or post-shock claims and loss pressure: mechanism/outcome",
+      "post-disaster reconstruction: competing explanation, not baseline control before timing is verified",
+      "supply-chain-finance index: exploratory city background only",
+      "province-year macro variables: absorbed by province-year fixed effects"
+    ],
+    "anti_p_hacking_rule": "Neither deleting controls nor changing samples because a p value improves may change the main specification. A justified alternative is retained and reported together with the core specification."
+  },
+  "cts_design": {
+    "state": "contracted",
+    "case": {
+      "artifact": "01_研究设计/2026-08-20_BOM设计合同_极端降雨与财险城市市场份额重配.md",
+      "fact": "Extreme rain creates local insured-loss pressure before renewal-cycle portfolio adjustment.",
+      "actors_and_consequence": "Insurers and insured portfolios face claims, pricing, coverage-scale and geographic-allocation decisions.",
+      "unresolved_question": "Whether the next-year response is relative city-share reallocation rather than city-market expansion."
+    },
+    "theory": {
+      "artifact": "01_研究设计/2026-08-20_BOM设计合同_极端降雨与财险城市市场份额重配.md",
+      "mechanism": "Risk realization and renewal-cycle adjustment under claims and portfolio constraints.",
+      "main_prediction": "Lagged extreme rain changes next-year city-premium share within an existing insurer-city relationship; city-total premium provides the market-expansion boundary.",
+      "competing_explanations": [
+        "aggregate-rate adjustment",
+        "post-disaster rebuilding",
+        "unobserved city macro conditions",
+        "record-generation or missingness process"
+      ]
+    },
+    "statistics": {
+      "artifact": "01_研究设计/2026-08-20_BOM设计合同_极端降雨与财险城市市场份额重配.md",
+      "baseline_test": "log company-city city-premium share on lagged P99 with pre-shock relation, city-market, historical weather and product-mix controls, insurer-city, insurer-year and province-year fixed effects, and city/insurer two-way clustering; no interaction",
+      "mechanism_tests": [
+        "claims pressure validation",
+        "company-city premium scale boundary",
+        "city-total market boundary"
+      ],
+      "heterogeneity_tests": [
+        "pre-shock asset buffer",
+        "pre-shock relation strength and product mix only as theory-led comparisons"
+      ],
+      "robustness_tests": [
+        "dynamic leads/lags",
+        "P95/50mm",
+        "continuous spells",
+        "city aggregation and market structure",
+        "wild bootstrap"
+      ]
+    }
+  },
+  "literature_status": {
+    "state": "audited",
+    "target_unique_items": 11,
+    "unique_items": 11,
+    "verified_pdf_items": 11,
+    "duplicate_review_items": 0,
+    "role_matrix": "05_evidence/保险风险与组合调整_正式文献证据台账_20260819.md",
+    "support_report": "05_evidence/literature_support_report_20260820.md",
+    "full_paper_reference_gate": "passed_by_refresh; 72 unique sources, 23 journals, high_authority_share=0.986, top5_share=0.339, full-paper gate failures=none; supplement warning remains for repeated sources",
+    "latest_section_preflight": "05_evidence/preflight_citation_system_refresh_20260821/citation_system_refresh_full.md",
+    "latest_role_pack": "05_evidence/20260821_role_pack_zh_insurance_economic_functions/README.md",
+    "section_preflight_status": "full_reference_system_ready; narrow zh_style and literature_map packs remain blocked by reference-channel/coverage thresholds; use verified Chinese architecture anchors plus full refresh pack"
+  },
+  "writing_architecture": {
+    "status": "structure_audited_full_reference_system_ready_citation_ledger_pending",
+    "primary_skill": "zotero-mineru-rag",
+    "architecture_audit": "05_evidence/paper_architecture_audit_20260821/论文组织审查包_标题子标题论证衔接.md",
+    "project_prompt_contract": "00_admin/target_execution_contract_20260821.md",
+    "required_order": [
+      "paper_architecture_audit",
+      "good_question_card",
+      "concept_theory_evidence_gap_map",
+      "cts_and_theory_to_test_map",
+      "verified_result_bound_writing",
+      "citation_and_boundary_audit"
+    ],
+    "prohibited_before_full_gate": [
+      "formal_full_literature_review",
+      "final_title",
+      "full_manuscript_draft"
+    ],
+    "post_gate_requirements": [
+      "claim_level_citation_ledger",
+      "citation_boundary_audit",
+      "verified_result_bound_writing"
+    ],
+    "rule_evolution": "00_admin/paper_architecture_rule.latest-proposal.md"
+  },
+  "paper_acquisition_manifest": [
+    "05_evidence/保险文献本地获取清单_20260819.json"
+  ],
+  "public_replication_manifests": [],
+  "data_acquisition_manifests": [
+    "02_data/acquisition/csmar_city_reconstruction_20260819/20260819-222006-extreme-rain-insurance-coverage-csmar/manifest.json",
+    "00_admin/data_feasibility/causal_iv_route_contract_20260821.json",
+    "00_admin/data_feasibility/era5_nonrain_weather_controls_20260821.json",
+    "02_data/raw/IBTrACS_v04r01_WP_20260821/acquisition_manifest.json",
+    "02_data/raw/IBTrACS_v04r01_since1980_20260821/acquisition_manifest.json",
+    "00_admin/data_feasibility/era5_pressure_level_route_triage_20260821.json",
+    "02_data/raw/ERA5_pressure_level_circulation_probe_20260821/acquisition_manifest.json",
+    "02_data/raw/ERA5_pressure_level_circulation_monthly_1981_2024_probe_20260821/acquisition_manifest.json",
+    "02_data/raw/NOAA_CPC_ONI_v5_20260821/acquisition_manifest.json",
+    "02_data/raw/ERA5_single_level_nonrain_controls_monthly_2008_2024/era5_single_level_nonrain_2008_2008.manifest.json",
+    "02_data/raw/NOAA_GFS_forecast_archive_metadata_20260821/acquisition_manifest.json",
+    "02_data/raw/ECMWF_TIGGE_forecast_archive_metadata_20260821/acquisition_manifest.json",
+    "02_data/raw/NOAA_GEFSv12_retrospective_probe_20260821/acquisition_manifest.json",
+    "00_admin/data_feasibility/新增气候数据_来源与复建合同_20260821.json"
+  ],
+  "mineru_coverage": {
+    "state": "ready",
+    "required_channels": [
+      "body",
+      "table",
+      "formula",
+      "reference"
+    ],
+    "searchable_items": 72,
+    "report": "05_evidence/preflight_citation_system_refresh_20260821/citation_system_refresh_full.md",
+    "role_pack_registry": "05_evidence/mineru_role_packs/role_pack_registry_20260820.json",
+    "production_chroma_new_index": "building_or_catchup_in_background; do_not_claim_full_paper_gate",
+    "writing_gate": "full-paper reference-system candidate passed; narrow zh_style/literature_map packs remain separately restricted, so use their verified sources only through the architecture audit and citation ledger",
+    "latest_preflight": "05_evidence/preflight_citation_system_refresh_20260821/citation_system_refresh_full.md",
+    "refresh_role_preflight": "05_evidence/preflight_role_refresh_20260821/",
+    "controlled_section_package": "05_manuscript/10_controlled_sections_theory_results_20260821.md",
+    "table_5_9_qa": "04_outputs/论文级实证包_极端降雨与财险城市市场份额重配_20260820/table_qa_table5_9.json"
+  },
+  "data_merge_metrics": {
+    "state": "ready",
+    "input_rows": 100029,
+    "final_rows": 28778,
+    "exact_matches": 92542,
+    "fuzzy_matches": 0,
+    "unmatched": 7312,
+    "manual_reviews": 0,
+    "location_match_rate": 0.926,
+    "notes": "The formal insurance business panel and long-run result package cover 2005-2024. The 92.60% weather-match figure in premium_rate_data_gate.log is only for the 2019-2024 supplementary insured-amount/composite-rate panel (contract sample 35,298), not the main sample. Reconstruction macro data remains unverified and is not included in this merge metric."
+  },
+  "identification_gate": {
+    "state": "pending",
+    "causal_iv_contract": "01_研究设计/2026-08-21_BOM因果IV设计合同_极端降雨与财险城市市场份额.md",
+    "causal_iv_audit": "00_admin/audit/causal_iv_data_route_audit_20260821.md",
+    "causal_status": "primary_weather_shock_design_pending_conditional_exogeneity_audit; external_weather_iv_not_yet_admissible",
+    "candidate_priority": [],
+    "retained_diagnostic_routes": [
+      "ibtracs_track_rain_composite_storm_event_study",
+      "era5_circulation_composite_weather_diagnostic"
+    ],
+    "forecast_error_archive_status": "frozen_candidate_only; GEFS_2000_2019_metadata_probe_not_admissible_for_main_sample; no_payload_expansion",
+    "forecast_error_archive_audit": "00_admin/audit/forecast_error_archive_probe_20260821.md",
+    "sample_window_audit": "00_admin/audit/2026-08-22_主样本窗口与IV候选窗口隔离.md",
+    "ibtracs_route_diagnostic": {
+      "status": "raw_acquired_fields_pass_national_coverage_fail_direct_path_first_stage_fail",
+      "artifact": "04_outputs/causal_iv_route_diagnostic_20260821/ibtracs_since1980_route_diagnostic.json",
+      "main_panel_cities": 300,
+      "near_track_cities_200km": 188,
+      "near_track_coverage_200km": 0.6266666667,
+      "near_track_cities_400km": 190,
+      "near_track_coverage_400km": 0.6333333333,
+      "admissible_role": "restricted_typhoon_exposed_city_composite_storm_event_study_or_LATE_diagnostic_only"
+    },
+    "ibtracs_first_stage_followup": {
+      "status": "candidate_first_stage_relevance_pass_direct_path_control_failed",
+      "audit": "00_admin/audit/causal_iv_first_stage_followup_20260821.md",
+      "script": "03_code/146_run_ibtracs_first_stage_candidate.do",
+      "registry": "04_outputs/causal_iv_route_diagnostic_20260821/ibtracs_first_stage_candidate_registry.txt",
+      "year_summary": "04_outputs/causal_iv_route_diagnostic_20260821/ibtracs_first_stage_year_summary.csv",
+      "current": {
+        "n": 5916,
+        "beta": 0.75459357,
+        "se": 0.0866695,
+        "f_stat": 75.8
+      },
+      "lagged": {
+        "n": 5579,
+        "beta": 0.77274413,
+        "se": 0.08692652,
+        "f_stat": 79.03
+      },
+      "interpretation": "relevance_only; reverse_causality_not_primary_threat_given_timing; direct_wind_storm_surge_reconstruction_paths_unresolved"
+    },
+    "ibtracs_direct_path_data_availability": {
+      "status": "route_diagnostic_only",
+      "audit": "00_admin/audit/causal_iv_direct_path_data_availability_20260821.md",
+      "ibtracs_available_controls": [
+        "USA_WIND/CMA_WIND",
+        "USA_PRES/CMA_PRES",
+        "STORM_SPEED/STORM_DIR",
+        "LANDFALL",
+        "DIST2LAND"
+      ],
+      "ibtracs_missing_or_sparse_controls": {
+        "USA_SEAHGT_nonmissing_rate": 0.0083,
+        "USA_GUST_nonmissing_rate": 0.017
+      },
+      "era5_current_variables": [
+        "tp"
+      ],
+      "era5_direct_path_variables_missing": [
+        "10m_wind",
+        "10m_gust",
+        "2m_temperature",
+        "mean_sea_level_pressure",
+        "wave_height",
+        "storm_surge"
+      ],
+      "minimum_next_step": "completed; direct-path-controlled first stage is below threshold, so stop IBTrACS IV化 and do not acquire ERA5 single-level controls",
+      "control_diagnostic_artifact": "04_outputs/causal_iv_route_diagnostic_20260821/ibtracs_direct_path_controls_diagnostic.json",
+      "control_city_year_artifact": "04_outputs/causal_iv_route_diagnostic_20260821/ibtracs_city_year_direct_path_controls_200km.csv",
+      "control_diagnostic_result": {
+        "near_track_rows": 3297,
+        "city_year_rows": 913,
+        "wind_nonmissing_near_rows": 0.9629966636,
+        "pressure_nonmissing_near_rows": 0.9629966636,
+        "city_coverage_200km": 0.6266666667
+      },
+      "direct_path_first_stage": {
+        "status": "failed_kp_proxy_threshold",
+        "registry": "04_outputs/causal_iv_route_diagnostic_20260821/ibtracs_direct_path_first_stage_candidate_registry.txt",
+        "current_f": 1.2413,
+        "lagged_f": 4.4924,
+        "decision": "stop_ibtracs_iv; retain_typhoon_composite_event_study_or_LATE_diagnostic_only"
+      }
+    },
+    "criteria": {
+      "baseline_no_interaction": true,
+      "wild_bootstrap_direction": "same_sign_and_positive",
+      "reconstruction_city_coverage_min": 0.8,
+      "multi_pre_shock_scf_years": [
+        2015,
+        2016,
+        2017
+      ]
+    },
+    "results": {
+      "main_share_beta": 0.002759,
+      "main_share_se": 0.001071,
+      "main_share_p_two_way_cluster": 0.011772,
+      "main_share_n": 74932,
+      "company_city_premium_beta": 0.002969,
+      "company_city_premium_p_two_way_cluster": 0.005676,
+      "city_total_premium_beta": -6e-06,
+      "city_total_premium_p_two_way_cluster": 0.995669,
+      "control_audit_artifact": "04_outputs/论文级实证包_极端降雨与财险城市市场份额重配_20260820/final_result_registry.json"
+    },
+    "fallback_used": "pilot_with_boundary; maintain association boundary and report measurement limits until causal IV gates pass",
+    "era5_circulation_placebo": {
+      "status": "future_placebo_not_significant_but_exclusion_pending",
+      "audit": "00_admin/audit/era5_circulation_placebo_diagnostic_20260821.md",
+      "registry": "04_outputs/causal_iv_route_diagnostic_20260821/era5_circulation_placebo_diagnostic_registry.txt",
+      "future_placebo": {
+        "n": 68239,
+        "beta": -0.00377629,
+        "p": 0.163576
+      },
+      "lagged_reduced_form": {
+        "n": 74401,
+        "beta": 0.00361363,
+        "p": 0.210627
+      },
+      "interpretation": "non-significance is a diagnostic non-rejection only; continue non-rain-weather, non-insurance-outcome, pretrend, city-trend, spatial leave-one-out and FE-within-variation audits; no 2SLS"
+    },
+    "era5_pressure_level_route_triage": {
+      "status": "stopped_after_nonrain_control_first_stage_failure",
+      "audit": "00_admin/audit/era5_pressure_level_route_triage_20260821.md",
+      "contract": "00_admin/data_feasibility/era5_pressure_level_route_triage_20260821.json",
+      "probe_manifest": "02_data/raw/ERA5_pressure_level_circulation_probe_20260821/acquisition_manifest.json",
+      "monthly_probe_manifest": "02_data/raw/ERA5_pressure_level_circulation_monthly_1981_2024_probe_20260821/acquisition_manifest.json",
+      "monthly_probe": {
+        "time_count": 528,
+        "time_start": "1981-01-01T00:00:00",
+        "time_end": "2024-12-01T00:00:00",
+        "bytes": 83255040,
+        "sha256": "f8425d98845b878b10b2bd0a29d947bfd3928e097257e219f9198e9022f450ed"
+      },
+      "loading_first_stage_audit": "00_admin/audit/era5_circulation_loading_first_stage_followup_20260821.md",
+      "first_stage_registry": "04_outputs/causal_iv_route_diagnostic_20260821/era5_circulation_first_stage_candidate_registry.txt",
+      "loading_diagnostic": {
+        "cities_total": 300,
+        "cities_loading_ok": 300,
+        "median_loading_n": 27,
+        "median_loading_r2": 0.1870914134
+      },
+      "first_stage": {
+        "current_f": 40.7181,
+        "lagged_f": 34.077,
+        "n_current": 5916,
+        "n_lagged": 5579
+      },
+      "probe_parsed_metadata": {
+        "variables": {
+          "z": "m**2 s**-2",
+          "u": "m s**-1",
+          "v": "m s**-1",
+          "q": "kg kg**-1"
+        },
+        "levels_hpa": [
+          500,
+          850
+        ],
+        "grid": "0.25 degree; 81x121 over 40N-20N, 100E-130E"
+      },
+      "next_step": "retain circulation and single-level data as composite-weather diagnostics; do not run 2SLS; seek a new causal route"
+    },
+    "enso_candidate_route": {
+      "status": "candidate_not_approved",
+      "audit": "00_admin/audit/enso_candidate_route_20260821.md",
+      "oni_manifest": "02_data/raw/NOAA_CPC_ONI_v5_20260821/acquisition_manifest.json",
+      "oni_sha256": "d1827d2687ff7262756af3b1d88feb2af59478096956dc741000d94dc54f937f",
+      "role": "official_global_climate_index_candidate; not causal IV",
+      "next_step": "pre-register rainy-season aggregation and city loading mapping; audit non-rain direct paths, FE residual variation and placebo outcomes before any 2SLS"
+    },
+    "era5_single_level_nonrain_probe": {
+      "status": "route_diagnostic_verified_2008_2024; circulation_iv_stopped",
+      "audit": "00_admin/audit/era5_single_level_nonrain_controls_probe_20260821.md",
+      "script": "03_code/152_fetch_era5_single_level_nonrain_controls.py",
+      "manifest": "02_data/raw/ERA5_single_level_nonrain_controls_monthly_2008_2024/era5_single_level_nonrain_2009_2024.manifest.json",
+      "variables": [
+        "t2m",
+        "u10",
+        "v10",
+        "msl",
+        "d2m"
+      ],
+      "coverage": {
+        "years_verified": [
+          2008,
+          "2009-2024"
+        ],
+        "records": 204,
+        "grid": "0.25 degree; 81x121 over 40N-20N, 100E-130E"
+      },
+      "role": "non_rain_weather_control_and_direct_path_diagnostic; not standalone IV",
+      "diagnostic_registry": "04_outputs/causal_iv_route_diagnostic_20260821/era5_circulation_nonrain_direct_path_registry.txt",
+      "lagged_first_stage_with_controls": {
+        "n": 4734,
+        "f_proxy": 0.1104,
+        "p": 0.739953
+      },
+      "future_placebo_with_controls": {
+        "n": 66544,
+        "beta": -0.00318791,
+        "p": 0.235759
+      },
+      "next_step": "retain controls for composite-weather diagnostics; stop circulation IV化 and seek a new causal route; no 2SLS"
+    },
+    "forecast_error_route": {
+      "status": "candidate_gefs_retrospective_probe_pass_information_set_pending",
+      "audit": "00_admin/audit/forecast_error_candidate_route_20260821.md",
+      "preferred_sources": [
+        "NOAA/NCEP GEFSv12 retrospective archive",
+        "ECMWF/MARS or TIGGE archive",
+        "NOAA/NCEP GFS historical archive"
+      ],
+      "role": "potential_external_weather_iv; no download and no 2SLS yet",
+      "next_step": "construct a fixed-lead 2008-2019 GEFSv12 city-day forecast-error pilot; verify information-set plausibility, coverage, first-stage and direct-path exclusions before any 2SLS"
+    }
+  },
+  "empirical_status": {
+    "state": "estimated",
+    "code": [
+      "03_code/63_run_premium_rate_baseline.do",
+      "03_code/64_run_coverage_price_claims_validation.do",
+      "03_code/65_run_coverage_sensitivity.do",
+      "03_code/66_run_coverage_explicit_fe_wildbootstrap.do",
+      "03_code/67_run_coverage_market_aggregation_audit.do",
+      "03_code/68_run_insured_amount_market_structure_audit.do",
+      "03_code/69_run_scf_lagged_published_logic.do",
+      "03_code/70_run_scf_full_common_support.do",
+      "03_code/71_run_coverage_scf_predefined_heterogeneity.do",
+      "03_code/96_run_channel_and_heterogeneity_diagnostics.do",
+      "03_code/97_run_share_robustness_unified.do"
+    ],
+    "tables": [
+      "04_outputs/BOM_极端降雨与财险组合平均费率_20260819",
+      "04_outputs/BOM_极端降雨与财险保障_供应链金融预定异质性_20260819",
+      "04_outputs/BOM_极端降雨与供应链金融_20260819",
+      "04_outputs/BOM_最终结果注册表_极端降雨财险保障_20260819.json",
+      "04_outputs/BOM_analysis_ready_sample_construction_20260819.json",
+      "04_outputs/论文级实证包_极端降雨与财险城市市场份额重配_20260820/Table_1_main_results.csv",
+      "04_outputs/论文级实证包_极端降雨与财险城市市场份额重配_20260820/Table_2_discriminating_tests.csv",
+      "04_outputs/论文级实证包_极端降雨与财险城市市场份额重配_20260820/Table_3_channel_and_heterogeneity.csv",
+      "04_outputs/论文级实证包_极端降雨与财险城市市场份额重配_20260820/Table_4_share_robustness.csv",
+      "04_outputs/论文级实证包_极端降雨与财险城市市场份额重配_20260820/Table_5_mechanism_decomposition.csv",
+      "04_outputs/论文级实证包_极端降雨与财险城市市场份额重配_20260820/Table_6_theory_heterogeneity.csv",
+      "04_outputs/论文级实证包_极端降雨与财险城市市场份额重配_20260820/Table_7_reverse_causality.csv",
+      "04_outputs/论文级实证包_极端降雨与财险城市市场份额重配_20260820/Table_8_cross_source_iv.csv",
+      "04_outputs/论文级实证包_极端降雨与财险城市市场份额重配_20260820/Table_9_design_stress_tests.csv",
+      "04_outputs/论文级实证包_极端降雨与财险城市市场份额重配_20260820/final_result_registry.json",
+      "04_outputs/论文级实证包_极端降雨与财险城市市场份额重配_20260820/completion_audit.json"
+    ],
+    "figures": [],
+    "qa_status": "pilot_with_boundary; table_0_9_registry_and_table_5_9_qa_pass"
+  },
+  "writing_status": {
+    "state": "blocked",
+    "memo": "05_manuscript/01_manuscript_draft.md",
+    "memo_status": "isolated_trial_draft_not_content_source",
+    "preflight_status": "close_reading_prefight_failed_ready_papers_7_of_8; chroma_schema_23_integrity_ready",
+    "preflight_evidence": "/Users/klause/Library/Application Support/mineru_workflow/outputs/agent_preflight/close_reading_20260821_170500_summary.md",
+    "blocked_claims": [
+      "all_new_manuscript_prose_and_word_delivery",
+      "unverified narrow-role literature claims",
+      "strong causal claim",
+      "reconstruction mechanism",
+      "SCF mechanism",
+      "market-wide expansion"
+    ],
+    "resume_condition": "Supplement and verify direct high-authority insurance-market/insurer-underwriting full text, rerun Zotero-MinerU full close reading to a passing result, then complete paper-level manual architecture/boundary audits and rebuild paragraph cards before drafting.",
+    "allowed_writing": "audit, literature-gap diagnosis, source acquisition manifests, MinerU evidence packs, claim-ledger correction, and result QA only; do not draft, revise, render, or export manuscript prose or Word."
+  },
+  "audit_artifact": "00_admin/audit/continuation_delivery_audit_20260821.md",
+  "legacy_log_migration_manifest": "04_outputs/00_replication_environment_20260821/legacy_root_logs_20260821/migration_manifest.json",
+  "next_action": "Keep the 2005-2024 main weather design and all formal results frozen. Use literature-support-builder to close the direct insurer-underwriting/insurance-market full-text gap, route verified PDFs through Zotero→MinerU, rerun full close reading, and complete manual paper-level architecture/boundary audits before any manuscript or Word work. Do not run 2SLS or change the main sample window.",
+  "latest_empirical_route": {
+    "status": "active_mainline_pilot_with_boundary",
+    "main_outcome": "ln company-city city-premium share",
+    "main_estimate": {
+      "beta": 0.002759,
+      "se": 0.001071,
+      "p_two_way_cluster": 0.011772,
+      "n": 74932
+    },
+    "quantity_price_decomposition": {
+      "premium_beta": 0.002969,
+      "premium_p": 0.005676,
+      "city_total_premium_beta": -6e-06,
+      "city_total_premium_p": 0.995669
+    },
+    "artifact": "04_outputs/论文级实证包_极端降雨与财险城市市场份额重配_20260820/final_result_registry.json",
+    "boundary": "Evidence supports relative city-share reallocation; it does not establish city-market expansion, exit, pure supply, pure demand, contract pricing, or strong causality."
+  },
+  "new_climate_data_policy": {
+    "contract": "00_admin/data_feasibility/新增气候数据_来源与复建合同_20260821.json",
+    "evidence_note": "05_evidence/数据路线审计_20260821/UTD24式物理天气空间匹配_数据采用规则_20260821.md",
+    "decision": "Distributor labels are not data-quality or admissibility criteria. Evaluate weather-to-space constructions by upstream lineage, construct, threshold, spatial aggregation/boundaries, timing, keys and coverage; retain transparent self-built equivalents where these elements are recorded.",
+    "active_candidates": [
+      "storm_1693_city_absolute_rain",
+      "ccpri_1602_erd"
+    ],
+    "current_boundary": "These are non-baseline measurement routes. They may not alter the 2005-2024 ERA5-Land P99 main design or frozen formal result package."
+  }
+}

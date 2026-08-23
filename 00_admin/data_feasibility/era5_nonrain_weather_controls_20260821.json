@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-08-21",
+  "title": "ERA5 非降雨天气控制与环流 IV 直接路径审计",
+  "question": "为环流×预定降雨敏感度候选工具补充城市—年温度、风速、气压/湿度控制，并检验其是否通过非降雨结果与排除限制诊断",
+  "cts": {
+    "case": "大尺度环流既能改变城市降雨，也可能通过温度、风速、气压、农业、交通和灾后响应直接影响保险份额。",
+    "actors_and_consequence": "环流冲击改变城市物理环境；投保人、保险公司和地方经济活动可能同步调整，形成降雨之外的保险业务变化。",
+    "theory": "环流候选工具只有在控制可观测的非降雨天气并排除非保险结果响应后，才可近似解释为局地降雨变化的外生来源。",
+    "prediction": "若排除限制可接受，加入温度、风速、气压/湿度控制后，未来环流 placebo、非降雨结果和趋势检验不应出现系统性响应；若出现显著直接响应，路线停止。",
+    "statistics": "先完成城市—年非降雨天气覆盖与合并审计，再在公司—城市—年固定效应样本上运行非降雨结果、未来工具和趋势诊断；不运行 2SLS。"
+  },
+  "design": {
+    "observation_unit": "city-year for weather diagnostics; insurer-city-year for insurance outcomes",
+    "outcome": "ln_city_share and pre-registered non-insurance placebo outcomes when available",
+    "exposure": "ERA5 pressure-level circulation loading candidate and lagged city P99 rain",
+    "estimand": "exclusion-restriction diagnostic, not a causal effect estimate",
+    "time_scope": "2008-2024 outcome sample; 1981-2007 loading period remains frozen",
+    "geography": "300 main-sample cities; 0.25-degree bounded China/upstream domain",
+    "fixed_effects": ["insurer-city", "insurer-year", "province-year", "city-year weather diagnostics"],
+    "cluster": ["city", "insurer"],
+    "fallback_boundary": "If non-rain direct paths or coverage fail, retain ERA5 as first-stage/reduced-form diagnostic only and keep main estimates conditionally associational."
+  },
+  "thresholds": {
+    "final_observations_min": 50000,
+    "independent_entities_min": 50,
+    "location_match_rate_min": 0.9,
+    "outcome_share_min": null,
+    "outcome_share_max": null,
+    "within_fe_identifying_observations_min": 1000,
+    "manual_coding_checks_min": 0,
+    "misclassification_rate_max": null,
+    "first_stage_kp_f_min": 10,
+    "city_weather_coverage_min": 0.9
+  },
+  "variable_source_priority": [
+    {
+      "variable": "temperature",
+      "role": "control",
+      "authority_measurement": "city-year non-rain weather control measured independently of insurance outcomes",
+      "preferred_source": "Copernicus ERA5 single-level 2m temperature, official open API",
+      "fallback_sources": ["ERA5-Land temperature", "CMA station daily temperature after field verification"],
+      "source_class": "official_open",
+      "unit_frequency_coverage": "daily or monthly; 2008-2024; city-area weighted",
+      "key_and_cardinality": "city_id-year, one row per city-year",
+      "equivalence_status": "pending",
+      "admissible_roles": ["control", "route_diagnostic"],
+      "verification_evidence": "official CDS dataset metadata, request manifest, raw-file hash, unit and support audit"
+    },
+    {
+      "variable": "wind_pressure_humidity",
+      "role": "control",
+      "authority_measurement": "city-year non-rain weather controls for direct-path audit",
+      "preferred_source": "Copernicus ERA5 single-level 10m wind, mean sea-level pressure, 2m dewpoint/relative humidity proxy",
+      "fallback_sources": ["ERA5 pressure-level u/v/q/z aggregation", "CMA station fields after verification"],
+      "source_class": "official_open",
+      "unit_frequency_coverage": "daily or monthly; 2008-2024; city-area weighted",
+      "key_and_cardinality": "city_id-year, one row per city-year",
+      "equivalence_status": "pending",
+      "admissible_roles": ["control", "route_diagnostic"],
+      "verification_evidence": "official CDS dataset metadata, request manifest, raw-file hash, unit and support audit"
+    }
+  ],
+  "candidate_sources": [
+    {
+      "source": "Copernicus CDS ERA5 single-level monthly/daily statistics",
+      "class": "official_open",
+      "status": "acquire_to_resolve_specific_gap",
+      "gap": "non-rain direct-path controls are absent from current ERA5 precipitation-only files",
+      "required_fields": ["2m_temperature", "10m_u_component_of_wind", "10m_v_component_of_wind", "mean_sea_level_pressure", "2m_dewpoint_temperature"],
+      "period": "2008-2024 with 1981-2007 optional placebo support",
+      "geography": "bounded China/upstream 0.25-degree grid",
+      "format": "NetCDF or GRIB with immutable manifest"
+    }
+  ],
+  "public_replication_manifests": [],
+  "realized_metrics": {},
+  "decision": "stop_or_change_topic",
+  "route_status": "official_controls_acquired_but_circulation_candidate_failed_first_stage_after_direct_controls",
+  "binding_gaps": ["strict polygon-area aggregation remains a measurement refinement", "candidate lagged first-stage F proxy=0.11 after non-rain controls", "new causal route required"],
+  "next_action": "do not expand ERA5 controls or run 2SLS; retain files for composite-weather diagnostics and redesign the causal route"
+}

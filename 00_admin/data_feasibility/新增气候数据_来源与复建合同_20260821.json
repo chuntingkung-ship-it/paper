@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "project": "extreme-rain-insurance-city-market-share-reallocation",
+  "created_at": "2026-08-21",
+  "purpose": "Register the user-supplied climate and disaster data as auditable reconstruction routes. The distribution label is not an admissibility criterion.",
+  "route_principle": {
+    "statement": "For physical-weather research, assess a supplied panel by construct equivalence, upstream lineage, threshold, spatial-temporal aggregation, boundary version, key integrity, coverage and timing—not by the name of a commercial or convenience distributor. A project may use a transparent, self-built equivalent of a published weather-to-space matching design when its own construction and validation are recorded.",
+    "authority_context": "The user-supplied UTD24-oriented material is treated as evidence that physical-shock -> spatial matching -> economic-outcome designs are established in high-authority empirical research. It does not itself verify the threshold or aggregation rule of an individual file.",
+    "disclosure_rule": "The paper will cite the actual upstream dataset/paper and our construction where verified. It will neither misstate a distributor as the original producer nor claim an unperformed replication."
+  },
+  "frozen_mainline_boundary": {
+    "main_exposure": "ERA5-Land city-specific 1981-2010 wet-day P99 annual count, lagged one year",
+    "main_window": "2005-2024",
+    "main_result_package": "04_outputs/论文级实证包_极端降雨与财险城市市场份额重配_20260820/",
+    "rule": "No supplied dataset alters the baseline outcome, controls, fixed effects, clusters, main window or frozen result package. A newly constructed physical-weather series is a separately registered robustness, comparison, event-study, heterogeneity or future-project route."
+  },
+  "routes": [
+    {
+      "id": "storm_1693_city_absolute_rain",
+      "construct": "City-level absolute heavy-rain occurrence or intensity, spatially aggregated from a storm raster",
+      "raw_root": "02_data/raw/new/1693 全国省市县暴雨数据集(2001-2019)",
+      "upstream_or_reported_lineage": "Bai He, Ming Yisen, Liu Qihang et al., 2001-2019年中国暴雨数据集, V1, Science Data Bank (2021), CSTR 31253.41.sciencedb.j00001.00290.005E952E; supplied documentation also cites Chen and Chen (统计研究, 2024).",
+      "coverage": "374 cities, 2001-2019; frozen analysis panel match is 4,424 of 4,424 city-year keys in 2005-2019.",
+      "current_status": "build_transparent_equivalent_pending_measurement_dictionary",
+      "admissible_role": "one pre-selected alternative physical-rainfall robustness in the fixed 2006-2019 lagged common sample; never baseline, IV or baseline control",
+      "preconditions": [
+        "Recover or archive the upstream raster's storm threshold, temporal frequency, grid and version.",
+        "Record the city-boundary vintage, raster inclusion rule and the precise meanings of SUM, MEAN, MIN and MAX.",
+        "Choose the aggregation from the documented construct and same-paradigm measurement precedents before inspecting the outcome regression; do not select by significance.",
+        "Create an immutable derivative, a codebook, file hashes, a one-to-one city-year merge assertion and a common-sample manifest."
+      ],
+      "known_measurement_boundary": "The existing ERA5 P99 count is a location-relative threshold measure; this route is an absolute-storm raster aggregation. Low cross-source correlation is a construct comparison, not a quality verdict. SUM may embed city area/grid count and cannot be assumed to be the preferred aggregation."
+    },
+    {
+      "id": "ccpri_1602_erd",
+      "construct": "Station-based annual extreme-rain days (ERD), distinct from the composite climate physical risk index",
+      "raw_root": "02_data/raw/new/1602 中国省市气候风险指数（1993-2023）",
+      "reported_lineage": "NOAA station observations; 1973-1992 historical distribution; regional aggregation reported in the supplied documentation; Guo et al. (2024) Figshare dataset DOI:10.6084/m9.figshare.25562229.v1 is cited there.",
+      "coverage": "City level, 1993-2023; Province-City-Year has 6,980 unique records; City-Year alone has 62 duplicate names across provinces.",
+      "current_status": "acquire_to_resolve_specific_gap",
+      "admissible_role": "alternative extreme-rain measurement robustness only after bilingual city/province crosswalk and original dataset/codebook verification",
+      "excluded_measure": "CPRI, LTD, HTD and EED are mixed multi-hazard constructs and must not replace the paper's extreme-rain exposure."
+    },
+    {
+      "id": "city_extreme_weather_1924_and_1999",
+      "construct": "Mixed extreme-weather occurrence (1924) or an extreme-precipitation component within a multi-hazard index (1999)",
+      "raw_root": "02_data/raw/new/1924 中国城市极端天气占比（2009-2024）; 02_data/raw/new/1999 极端气候风险指数（2011-2022）",
+      "current_status": "retain_as_construct_clue",
+      "admissible_role": "measurement comparison only after correcting duplicated city-year keys (1924) and independently verifying the raw station/raster route; not the baseline or a direct substitute for pure extreme rainfall",
+      "known_boundary": "1924 combines temperature and precipitation thresholds; 1999 combines drought, precipitation, low and high temperatures."
+    },
+    {
+      "id": "government_response_1972",
+      "construct": "City-level public climate-risk expression and government response to messages",
+      "raw_root": "02_data/raw/new/1972 政府响应气候风险指数（2011-2024）",
+      "reported_lineage": "Sun et al., Climate risk expressions of public views and government responses in China, Scientific Data 12, 877 (2025), DOI:10.1038/s41597-025-05207-1; annual panel has 4,355 unique city-year keys.",
+      "current_status": "retain_for_pre_shock_heterogeneity_contract",
+      "admissible_role": "only a theory-led, lagged or pre-period local risk-governance heterogeneity route after timing and geographic crosswalk audit",
+      "excluded_role": "not a contemporaneous baseline control, mediator claim or IV because it can respond to climate events and local conditions."
+    },
+    {
+      "id": "typhoon_tracks_0625_1496",
+      "construct": "Observed landfall records or global tropical-cyclone track observations",
+      "raw_root": "02_data/raw/new/0625 台风、地震数据; 02_data/raw/new/1496【高级会员】全球台风数据（1949-2023年）",
+      "current_status": "retain_for_transparent_event_reconstruction",
+      "admissible_role": "separate typhoon-exposed-city event study or narrow LATE diagnostic after rebuilding distance, wind field, timing and city exposure from the observed tracks",
+      "excluded_role": "not a direct city-year merge and not an IV for rainfall without a new exclusion contract."
+    },
+    {
+      "id": "drought_policy_patent_1895_1810_2093",
+      "construct": "Drought conditions, national climate-policy stringency and listed-company mitigation patents",
+      "raw_root": "02_data/raw/new/1895 中国省市县干旱指数数据集（1961-2022）; 02_data/raw/new/1810 中国气候变化政策的严格度（1954-2022）; 02_data/raw/new/2093 中国 A 股上市公司气候变化减缓专利技术专利数量数据 1994-2024（附原始专利）",
+      "current_status": "excluded_from_active_mainline",
+      "reason": "They respectively measure a different shock, a national year-only variable absorbed by year fixed effects, and a listed-firm construct that does not match the insurer-city panel. They remain useful data assets for separately contracted climate-risk research."
+    }
+  ],
+  "execution_gate": {
+    "before_any_estimation": [
+      "Complete an upstream metadata and construction note for the chosen measure.",
+      "Create a raw-file hash manifest and preserve source files unchanged.",
+      "Verify unique geography-year keys, name/codes crosswalk and frozen-sample match rate.",
+      "Write the exact alternative-regression specification with the same outcome, pre-shock controls, fixed effects and two-way clustering as the formal baseline.",
+      "Register a result as robustness even if statistically significant; it cannot change the main design."
+    ],
+    "stop_rule": "If threshold, aggregation or spatial-boundary semantics remain unavailable, retain the file as a documented construct clue and do not run a coefficient screen."
+  },
+  "audit_artifacts": [
+    "05_evidence/数据路线审计_20260821/1693_城市暴雨数据路线审计_20260821.md",
+    "02_data/processed/PPData_城市暴雨_路线诊断_v1/route_diagnostic.json",
+    "03_code/156_audit_pipixia_city_storm_measurement_route.py"
+  ]
+}

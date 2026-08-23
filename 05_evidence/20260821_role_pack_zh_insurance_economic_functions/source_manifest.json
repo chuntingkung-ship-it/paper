@@ -1,0 +1,55 @@
+{
+  "pack_id": "20260821_role_pack_zh_insurance_economic_functions",
+  "generated_at": "2026-08-21T00:00:00+08:00",
+  "project": "极端降雨与财险城市市场份额重配",
+  "retrieval_layer": {
+    "primary": "MinerU Zotero sidecar",
+    "chroma_collection": "mineru_sidecar",
+    "chroma_records": 941607,
+    "sidecar_documents": 3451,
+    "metadata_schema_version": 23,
+    "missing_ids": 0,
+    "sync_last_complete": "2026-08-21T04:55:22+08:00",
+    "zotero_api": "http://127.0.0.1:23119",
+    "zotero_status": "api_running_and_connector_200"
+  },
+  "coverage_guard": {
+    "readiness": "role_pack_local_paragraphs",
+    "unique_admitted_sources": 13,
+    "admitted_chinese_sources": 12,
+    "admitted_english_evidence_sources": 1,
+    "admitted_journals_at_least": 10,
+    "full_paper_gate": "not_claimed",
+    "full_paper_gate_reason": "role-specific pack is intentionally narrower than a 50-70 reference full-paper system"
+  },
+  "roles": {
+    "object_layers": ["ZH-RV-001"],
+    "risk_sharing_insurability": ["ZH-RV-002", "ZH-RV-003"],
+    "insurer_risk_bearing_market_equilibrium": ["ZH-RV-003", "ZH-RV-004"],
+    "post_realization_relational_reallocation": ["ZH-RV-005", "ZH-RV-006"]
+  },
+  "sources": [
+    {"claim_ids":["ZH-RV-001"],"item_key":"RCIGY6ZP","attachment_key":"CXZLESN3","authors":"史永东；邢伟泽；甄红线","year":2025,"journal":"经济研究","title":"气候变化和金融稳定：一个理论分析框架","source_use_role":"zh_style_anchor","status":"literature_evidence_only","provenance_confidence":"verified","full_md":"/Users/klause/Library/Application Support/mineru_workflow/outputs/zotero/CXZLESN3/unzipped/full.md","full_md_sha256":"4853da6930ae6c7fc97606b29367b6f8fb2f29dba3ac3c48cf15baf5c1eba6c7"},
+    {"claim_ids":["ZH-RV-001"],"item_key":"73FKBHEF","attachment_key":"34NF6K5N","authors":"罗浩；苏少军；汪倩","year":2026,"journal":"保险研究","title":"气候变化下中国洪水经济损失评估及其保险风险量化","source_use_role":"zh_style_anchor","status":"literature_evidence_only","provenance_confidence":"verified","full_md":"/Users/klause/Library/Application Support/mineru_workflow/outputs/zotero/34NF6K5N/unzipped/full.md","full_md_sha256":"f6c03d3206ebafcb51c39e255d9b1916a97453decdb6dc885674ce5023efcef8"},
+    {"claim_ids":["ZH-RV-001","ZH-RV-004"],"item_key":"RLQRRZR7","attachment_key":"NUV3RZBI","authors":"李晓翾；曲轶众；段忠东","year":2026,"journal":"保险研究","title":"气候变化下台风风险对财产保险业的量化影响分析——一种基于巨灾模型的方法","source_use_role":"zh_style_anchor","status":"literature_evidence_only","provenance_confidence":"verified","full_md":"/Users/klause/Library/Application Support/mineru_workflow/outputs/zotero/NUV3RZBI/unzipped/full.md","full_md_sha256":"06b2329d85ed19b3bab3f6de1659811af9ce1a75b9cc236a13cb9d0deb77be5f"},
+    {"claim_ids":["ZH-RV-002"],"item_key":"YX2Y755B","attachment_key":"WGQHM8N2","authors":"陈秉正；吴绍洪；梁荣","year":2019,"journal":"环境保护","title":"保险在应对气候变化风险中的作用研究","source_use_role":"zh_evidence","status":"literature_evidence_only","provenance_confidence":"verified","full_md":"/Users/klause/Library/Application Support/mineru_workflow/outputs/zotero/WGQHM8N2/unzipped/full.md","full_md_sha256":"220bc9c6563814a48653d2f6f86b41fa1b09a5e086ab1b1dfcb4233096f96331"},
+    {"claim_ids":["ZH-RV-002","ZH-RV-003"],"item_key":"DNTFKPKY","attachment_key":"PENUT2Z2","authors":"杨斯童；李守伟","year":2023,"journal":"金融评论","title":"气候风险对我国保险需求的影响研究","source_use_role":"zh_evidence","status":"literature_evidence_only","provenance_confidence":"verified","full_md":"/Users/klause/Library/Application Support/mineru_workflow/outputs/zotero/PENUT2Z2/unzipped/full.md","full_md_sha256":"40c88db368321f7b63825d50e3886303d3eb5535318b9b494644a497cd321908"},
+    {"claim_ids":["ZH-RV-002","ZH-RV-003"],"item_key":"NNEUUKIX","attachment_key":"29CTEMTB","authors":"陈华；陈茜；丁宇刚；郭祎凝","year":2026,"journal":"计量经济学报","title":"极端气温会影响健康保险市场发展吗？——基于中国市级面板数据的实证分析","source_use_role":"zh_style_anchor","status":"literature_evidence_only","provenance_confidence":"verified","full_md":"/Users/klause/Library/Application Support/mineru_workflow/outputs/zotero/29CTEMTB/unzipped/full.md","full_md_sha256":"9529a59cc01e673a10e2e535c5ef6eabcf5f6c3e2b7500acf794f95bc00960d7"},
+    {"claim_ids":["ZH-RV-002"],"item_key":"IMVWWI8C","attachment_key":"PDMXWJKW","authors":"郑沃林；胡新艳；罗必良","year":2021,"journal":"统计与信息论坛","title":"气候风险对农户购买农业保险的影响及其异质性","source_use_role":"zh_evidence","status":"literature_evidence_only","provenance_confidence":"verified","full_md":"/Users/klause/Library/Application Support/mineru_workflow/outputs/zotero/PDMXWJKW/unzipped/full.md","full_md_sha256":"9529a59cc01e673a10e2e535c5ef6eabcf5f6c3e2b7500acf794f95bc00960d7"},
+    {"claim_ids":["ZH-RV-004"],"item_key":"J2VG3SEH","attachment_key":"TKWI42BR","authors":"李子晗；李红坤","year":2024,"journal":"保险研究","title":"气候变化对保险业的风险冲击效应：理论分析与实证检验","source_use_role":"zh_style_anchor","status":"literature_evidence_only","provenance_confidence":"verified","full_md":"/Users/klause/Library/Application Support/mineru_workflow/outputs/zotero/TKWI42BR/unzipped/full.md","full_md_sha256":"00afcd0ef923cf16e6b6b5ff32f464d4601f9dea7e5d2f211514bb8bbf290df5"},
+    {"claim_ids":["ZH-RV-004"],"item_key":"QGC8THG6","attachment_key":"SX58NFZK","authors":"刘庆志；张方慧；林晓乐","year":2026,"journal":"经济与管理评论","title":"气候风险、财务稳定性与保险科技——基于保险公司应对极端高温视角","source_use_role":"zh_evidence","status":"literature_evidence_only","provenance_confidence":"verified","full_md":"/Users/klause/Library/Application Support/mineru_workflow/outputs/zotero/SX58NFZK/unzipped/full.md","full_md_sha256":"b91131918a8b60dacf3490dd0a8bc970852ad27c92c98c2538292e7050c27ef3"},
+    {"claim_ids":["ZH-RV-005","ZH-RV-006"],"item_key":"7PQ7CBWF","attachment_key":"7LZ2BPBP","authors":"郭文伟；陈妍玲；鄞泓","year":2026,"journal":"云南财经大学学报","title":"气候风险与保险网点增长","source_use_role":"zh_evidence","status":"literature_evidence_only","provenance_confidence":"verified","full_md":"/Users/klause/Library/Application Support/mineru_workflow/outputs/zotero/7LZ2BPBP/unzipped/full.md","full_md_sha256":"94a12433f8c139f7596c8d942d5bb85c4a3c4617462d5aa99e37723c99612690"},
+    {"claim_ids":["ZH-RV-006"],"item_key":"6CMFKR2T","attachment_key":"NRC2TRDU","authors":"谭小芬；杜青青；李兴申","year":2026,"journal":"财贸经济","title":"气候风险转移与企业适应性投资：来自中国上市公司跨境并购的证据","source_use_role":"zh_evidence","status":"literature_evidence_only","provenance_confidence":"verified","full_md":"/Users/klause/Library/Application Support/mineru_workflow/outputs/zotero/NRC2TRDU/unzipped/full.md","full_md_sha256":"d29d0c688266452e5c4cb089d4b4ae876312df58132846f9b083cc3278903870","boundary":"adjacent enterprise asset reallocation; not insurance evidence"},
+    {"claim_ids":["ZH-RV-006"],"item_key":"CWP5U9K8","attachment_key":"CWP5U9K8","authors":"宁博；汤旭东；梁师赫；纪翔阁","year":2025,"journal":"世界经济","title":"气候物理冲击与企业金融资产配置：来自异常降水的证据","source_use_role":"zh_style_anchor","status":"literature_evidence_only","provenance_confidence":"verified","full_md":"/Users/klause/Library/Application Support/mineru_workflow/outputs/zotero/CWP5U9K8/unzipped/full.md","full_md_sha256":"524034732fc9c330b44974c355c1bcf25e1458b995318c83ff79162279823ab9","boundary":"adjacent enterprise portfolio adjustment; not insurance evidence"},
+    {"claim_ids":["ZH-RV-003","ZH-RV-006"],"item_key":"E5V6JJ6J","attachment_key":"E5V6JJ6J","authors":"Ding, H.; Deng, X.","year":2024,"journal":"Journal of Risk and Uncertainty","title":"Disaster experience and subsequent property-insurance purchase","source_use_role":"en_evidence","status":"literature_evidence_only","provenance_confidence":"verified","full_md":"/Users/klause/Library/Application Support/mineru_workflow/outputs/zotero/E5V6JJ6J/unzipped/full.md","full_md_sha256":null,"boundary":"English evidence on enterprise insurance demand learning; not Chinese style and not insurer-city supply evidence"}
+  ],
+  "excluded_cross_project": [
+    {"title":"Firm-level climate change exposure","reason":"climate disclosure/textual exposure, not physical weather shock"},
+    {"topic":"ESG rating/disclosure/greenwashing","reason":"outside current physical-weather insurance project"}
+  ],
+  "blockers": [
+    "Chinese semantic Chroma title queries occasionally returned irrelevant English/JOF or ESG records; direct sidecar full.md verification was required.",
+    "Pack is not a full-paper reference system; broad reference coverage and reference-channel lineage remain a parent-project task.",
+    "2026 online-first/formal publication status should be rechecked when freezing the final bibliography."
+  ]
+}

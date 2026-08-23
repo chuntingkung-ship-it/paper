@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "project_slug": "extreme-rain-property-insurer-regional-adjustment",
+  "question": {
+    "title": "极端降雨冲击下财险公司的区域业务强度调整",
+    "primary_question": "在可验证的连续公司—地区业务关系中，地区极端降雨是否改变财险公司下一期报告区域业务强度，而且这种变化是否随冲击前账面财务缓冲而异？",
+    "observation_unit": "property_insurer × regulatory_region × year (minimum/main route); city route is not in the main paper",
+    "estimand": "average response of next-period reported regional business intensity, with a pre-specified capital-buffer heterogeneity test",
+    "outcome_construct": "reported regional premium intensity; network share only after denominator coverage audit",
+    "exposure_or_event": "region/city annual days above local 1981-2010 wet-day p99 threshold",
+    "boundary": "the estimand is reported regional business intensity; it does not by itself identify underwriting supply, policy price, insured amount, or policy count"
+  },
+  "cts": {
+    "case": {
+      "fact": "Extreme rainfall can create localized correlated claims pressure for property insurers.",
+      "actors": "Insurers facing capital, reserve, and reinsurance constraints; policyholders and local demand are concurrent actors.",
+      "consequence": "Insurers may alter subsequent regional business intensity.",
+      "artifact": "01_研究设计/2026-08-18_BOM实战审计_极端降雨与财险区域配置.md"
+    },
+    "theory": {
+      "mechanism": "Pre-shock financial buffer conditions the insurer's response to a common regional shock.",
+      "prediction": "After the same regional shock, insurers with higher pre-shock buffers maintain regional business intensity relatively better; this is a heterogeneity prediction, not the average-effect baseline.",
+      "rivals": ["demand and price response", "business-line composition", "reporting/entry selection", "capital ratio as insurer-type label"]
+    },
+    "statistics": {
+      "baseline": "Y_{i,r,t+1}=beta*Rain_{r,t}+insurer-region FE+insurer-year FE+region trend+lagged pre-shock controls",
+      "mechanisms": ["Rain -> paid claims / prior-year premium as case validation, not a baseline mediator"],
+      "heterogeneity": ["pre-shock reinsurance buffer", "pre-shock geographic diversification if construct is validated"],
+      "robustness": ["CMA weather", "p95 and exceedance amount", "future-rain placebo", "continuous spell and denominator coverage"],
+      "falsification": ["lead rainfall", "pre-shock event-time coefficients"]
+    }
+  },
+  "contribution": {
+    "literature_boundary": ["insurance loss realization", "regional insurance business exposure", "physical climate risk and insurer balance-sheet constraints"],
+    "marginal_contribution": ["a feasible estimate of regional business-intensity adjustment after extreme rainfall", "a pre-specified test of whether capital buffer changes that average response"],
+    "not_claimed": ["underwriting supply contraction", "price increase", "insured amount response", "policy-count response"]
+  },
+  "data_contract": {
+    "variables": [
+      {"name": "Rain", "role": "exposure", "timing": "t", "source": "ERA5-Land 36 regulatory regions; CMA robustness", "admissibility": "region main; city excluded from main paper"},
+      {"name": "Premium", "role": "outcome", "timing": "t+1", "source": "INSD property local/regional tables", "admissibility": "main intensity candidate"},
+      {"name": "CapitalRatio", "role": "moderator", "timing": "t-1", "source": "INSD balance sheet", "admissibility": "pending field/coverage audit"},
+      {"name": "PaidClaimsPriorPremium", "role": "case validation", "timing": "t and t-1", "source": "INSD local/regional tables", "admissibility": "pending duplicate and timing audit"}
+    ],
+    "preferred_sources": ["licensed INSD primary tables", "official-open ERA5-Land", "CMA independent weather source"],
+    "fallback_boundary": "If city gates fail, use the 36-region business-intensity route; do not silently change the outcome construct or geographic unit.",
+    "expected_sample": {"region_rows": 17474, "region_count": 36, "insurer_count": 99, "city_rows_raw": 100031, "city_duplicate_groups_pending": 155}
+  },
+  "identification": {
+    "primary_design": "average region-year rainfall effect with insurer-region FE, insurer-year FE, region trends, and lagged pre-shock controls",
+    "alternatives": ["capital-buffer interaction as pre-specified heterogeneity", "claims-pressure validation route", "region-aggregate outcome as a fallback descriptive design"],
+    "assumptions": ["region trends and lagged controls reduce confounding from slow-moving regional business changes", "pre-shock business spell is observed without coding an unreported record as zero", "remaining region-year rainfall variation is not a disguised insurer-region-year reporting shock"],
+    "diagnostics": ["within-FE variation", "lead rainfall placebo", "buffer support/overlap", "denominator coverage", "few-cluster inference"],
+    "clustering_or_dependence": "city and insurer two-way clustering for city route; region-level few-cluster correction and wild bootstrap for 36-region route"
+  },
+  "test_registry": [
+    {"test_id": "T1", "role": "baseline", "status": "blocked_pending_gates"},
+    {"test_id": "T2", "role": "mechanism-consistent", "status": "blocked_pending_claims_contract"},
+    {"test_id": "T3", "role": "heterogeneity", "status": "blocked_pending_buffer_contract"},
+    {"test_id": "T4", "role": "falsification", "status": "blocked_pending_main_specification"}
+  ],
+  "gates": [
+    {"gate": "city_duplicate_resolution", "threshold": "0 unresolved groups", "current": "155 groups / 330 rows", "status": "fail_pending_resolution"},
+    {"gate": "city_weather_match", "threshold": ">=0.95", "current": "0.9095 rows in old diagnostic; 300/371 boundaries matched", "status": "fail_pending_rebuild"},
+    {"gate": "official_crosscheck", "threshold": ">=3 years", "current": "pending", "status": "pending"},
+    {"gate": "capital_buffer_contract", "threshold": "subject, unit, timing, coverage reproducible", "current": "candidate only", "status": "pending"},
+    {"gate": "manual_checks", "threshold": ">=200", "current": "pending", "status": "pending"}
+  ],
+  "execution_queue": ["unit_key_resolution", "official_crosscheck", "region_weather_merge", "estimate_average_region_response", "claims_validation", "capital_heterogeneity", "writing_handoff"],
+  "evolution": {"memory_path": "/Users/klause/.codex/skills/bom/user-method-memory.jsonl", "pending_proposals": ["Make the minimum feasible design explicit before allowing a higher-resolution route."]}
+}

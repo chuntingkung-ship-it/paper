@@ -1,0 +1,59 @@
+{
+  "schema": "legal-paper-acquisition.mineru_queue.v1",
+  "input": "/Users/klause/Desktop/科研任务/极端降雨与子公司退出/07_财险赔付风险/01_研究设计/2026-08-19_保险核心文献_MinerU增量清单.json",
+  "items": [
+    {
+      "doi": "10.1007/s11166-006-0171-z",
+      "title": "The catastrophic effects of natural disasters on insurance markets",
+      "pdf_path": "/Users/klause/Zotero/storage/VIZTRTVQ/Born et al. 2006 - The catastrophic effects of natural disasters on insurance markets.pdf",
+      "sha256": "696057128045968049b7dfd709e758840a30da3cc44e1546c66be7ab38e5b674",
+      "source": "zotero_verified_attachment",
+      "zotero_item_key": "N5R7CRGE"
+    },
+    {
+      "doi": "10.1111/jofi.70029",
+      "title": "Pricing of climate risk insurance: regulation and cross-subsidies",
+      "pdf_path": "/Users/klause/Zotero/storage/BZM3HI2W/Oh et al. 2026 - Pricing of climate risk insurance regulation and cross-subsidies.pdf",
+      "sha256": "b1c0a9e8d9f1d20aaf1cb13bb9363cf7438767e08c2f64da4645acaea491d549",
+      "source": "zotero_verified_attachment",
+      "zotero_item_key": "7MPP2TXH"
+    },
+    {
+      "doi": "10.1007/s11166-024-09428-4",
+      "title": "Learning from natural disasters: Evidence from enterprise property insurance take-up in China",
+      "pdf_path": "/Users/klause/Zotero/storage/E5V6JJ6J/Ding_Deng_2024_candidate.pdf.pdf",
+      "sha256": "fc2d892119242b4a53806f20835fae239ed9203762270849a499cf6eb38b76dd",
+      "source": "zotero_verified_attachment",
+      "zotero_item_key": "D9EGBEQX"
+    },
+    {
+      "doi": "10.1111/jori.12472",
+      "title": "Insurers' climate change risk management quality and natural disasters",
+      "pdf_path": "/Users/klause/Zotero/storage/PHCP53J4/Berry-Stölzle et al. 2024 - Insurers' climate change risk management quality and natural disasters.pdf",
+      "sha256": "cdbc8514a3c00f0f1c0c1e34a610d861b400e3c0858c8a645933b4c998ba0d14",
+      "source": "zotero_verified_attachment",
+      "zotero_item_key": "97XDF4LR"
+    },
+    {
+      "doi": "10.1111/jori.12368",
+      "title": "Insurability of pandemic risks",
+      "pdf_path": "/Users/klause/Zotero/storage/SZFKBPYK/Gründl et al. 2021 - .pdf",
+      "sha256": "dd9ab1b071f437340f9dcf5381e58de9053799d3b0d6c3625d5306db7f45abda",
+      "source": "zotero_verified_attachment",
+      "zotero_item_key": "LDCT7SRV"
+    },
+    {
+      "doi": "10.1007/s13753-023-00471-4",
+      "title": "Impact of Spatial Scale and Building Exposure Distribution on Earthquake Insurance Rates: A Case Study in Tangshan, China",
+      "pdf_path": "/Users/klause/Zotero/storage/4MDNFUUV/Zhao_et_al_2023_earthquake_insurance_rates.pdf.pdf",
+      "sha256": "6585b7433629422275ae99d984ed7d934ad4f9e83fb02fc7a09c475d183a9bf9",
+      "source": "zotero_verified_attachment",
+      "zotero_item_key": "7L7FP5K9"
+    }
+  ],
+  "skipped": [],
+  "summary": {
+    "queued": 6,
+    "skipped": 0
+  }
+}

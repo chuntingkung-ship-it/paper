@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-08-17T22:10:00+08:00",
+  "title": "极端降雨与财险公司的城市业务配置",
+  "decision": "acquire_to_resolve_specific_gap",
+  "cts": {
+    "case": "极端降雨造成局地尾部赔付风险，跨城市经营的财险公司需要在风险暴露、资本与再保险约束下配置其城市业务。",
+    "actors_and_consequence": "财险公司可调整受冲击城市在其业务网络中的权重；保单需求与价格同步变化，因此保费变化本身不能直接被称为承保供给。",
+    "theory": "灾后已实现赔付和预期尾部风险可能促使风险敏感的保险人重配城市业务；灾后保险需求和费率调整则构成竞争性解释。主效应方向及可区分机制须由 Zotero—MinerU 证据和补充结果变量预先锁定。",
+    "statistics": "保险公司—城市—年度面板。主结果为公司在观测到的城市网络中分配给某城市的保费份额；城市年度极端降雨是处理变量。公司×年份、公司×城市和省份×年份固定效应使估计量来自同一公司同年在同一省份不同城市之间的配置差异。"
+  },
+  "design": {
+    "observation_unit": "财产保险公司—城市—年度",
+    "sample_scope": "2005—2024；正式样本起止取决于 ERA5-Land 的完整城市年度处理变量及官方口径核验。",
+    "outcome": "公司 i 在城市 c、年份 t 的保费收入合计除以公司 i 在同年观测城市网络中的保费收入合计。它衡量区域业务配置，不是直接的承保供给或市场退出。",
+    "exposure": "城市 c 的年度极端降雨日数：日降水超过该城市 1981—2010 年湿日 p99 阈值的天数；基准为 ERA5-Land 城市面积加权聚合，CMA 站点为独立稳健性。",
+    "fixed_effects": [
+      "保险公司×城市固定效应",
+      "保险公司×年份固定效应",
+      "省份×年份固定效应"
+    ],
+    "cluster": [
+      "城市聚类",
+      "城市与保险公司双向聚类（稳健性）"
+    ],
+    "prohibited_claims": [
+      "不得以保费变化直接声称承保供给变化或风险定价变化",
+      "不得以公司—城市记录暂时未出现定义业务退出",
+      "不得用省级天气直接匹配城市结果变量",
+      "不得以 2019—2024 保险金额小面板取代 2005—2024 主结果"
+    ]
+  },
+  "pre_specified_gates": {
+    "company_city_year_observations_min": 50000,
+    "insurers_min": 30,
+    "cities_min": 150,
+    "continuous_years_min": 10,
+    "premium_completeness_min": 0.85,
+    "weather_match_rate_min": 0.95,
+    "official_yearbook_crosschecks_min": 3,
+    "unresolved_duplicate_keys_max": 0,
+    "manual_record_checks_min": 200
+  },
+  "realized_data_screen": {
+    "source": "本地原始 INSD 数据包；文件、哈希和工作表证据见 insurance_raw_bundle_audit_2026-08-17.json",
+    "table": "各财产保险分公司业务统计表（地方版）",
+    "detail_rows": 100031,
+    "years": "2005—2024",
+    "insurers": 120,
+    "provinces": 31,
+    "cities": 363,
+    "premium_nonmissing": 99885,
+    "premium_completeness": 0.9985409547050444,
+    "claims_nonmissing": 99743,
+    "claims_completeness": 0.9971218920136759,
+    "insured_amount_nonmissing": 38821,
+    "insured_amount_completeness": 0.38808729163619316,
+    "unresolved_duplicate_key_groups": 155,
+    "unresolved_duplicate_rows": 175,
+    "gate_status": {
+      "scale": "pass",
+      "premium_completeness": "pass",
+      "weather_match": "pending",
+      "official_crosscheck": "pending",
+      "duplicate_key_resolution": "fail_pending_resolution",
+      "manual_record_checks": "pending",
+      "identification": "pending"
+    }
+  },
+  "variable_sources": [
+    {
+      "variable": "城市业务配置保费份额",
+      "role": "outcome",
+      "source_class": "licensed_primary",
+      "source": "INSD 各财产保险分公司业务统计表（地方版）",
+      "unit_frequency_coverage": "保险公司—城市—年度，2005—2024，百万元",
+      "equivalence_status": "structure_verified_pending_official_crosscheck",
+      "admissible_roles": [
+        "main_outcome_candidate"
+      ]
+    },
+    {
+      "variable": "城市年度极端降雨",
+      "role": "exposure",
+      "source_class": "official_open",
+      "source": "ERA5-Land 日降水；CMA 长期站点为稳健性来源",
+      "unit_frequency_coverage": "城市—日聚合至年度，1981—2025",
+      "equivalence_status": "pending_acquisition_and_coverage_audit",
+      "admissible_roles": []
+    },
+    {
+      "variable": "保险金额",
+      "role": "supplementary_outcome",
+      "source_class": "licensed_primary",
+      "source": "INSD 各财产保险分公司业务统计表（地方版）",
+      "unit_frequency_coverage": "保险公司—城市—年度；实测仅2019—2024近乎完整",
+      "equivalence_status": "not_equivalent_for_full_period_main_outcome",
+      "admissible_roles": [
+        "supplementary_measurement_check"
+      ]
+    }
+  ],
+  "next_action": "在原始数据不变的前提下完成重复键分类、三年官方年鉴字段核验，并在文献证据锁定后补齐 ERA5-Land 城市面积加权极端降雨面板。"
+}

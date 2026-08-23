@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-08-15T15:41:51+08:00",
+  "title": "极端降雨与财产保险赔付压力：省级市场证据",
+  "question": "极端降雨是否提高省级财产保险市场的赔付支出率，并是否在灾前保险保障更薄弱、洪涝暴露更高或再保险缓冲更弱的地区表现出更强反应？",
+  "cts": {
+    "case": "极端降雨可使已投保的车辆、住房、厂房和存货遭受洪涝或内涝损失，并通过理赔进入财产保险市场的赔付现金流。中国制度背景的官方灾情—保险赔付材料尚待归档。",
+    "actors_and_consequence": "投保人寻求合同赔偿；保险人支付赔款并经准备金、再保险和后续承保调整消化冲击；地方保险市场的风险承担能力由此受到检验。",
+    "theory": "在风险转移合同下，极端降雨提高可赔损失发生的概率和规模；赔款支付可能当期发生或跨期结算。保险渗透率、易损险种结构和风险分担缓冲决定传导强度。",
+    "prediction": "同一省份在极端降雨日更多的年份，其财产险赔付支出相对于冲击前保险规模更高；当期与滞后一期冲击的联合效应预期为正。",
+    "statistics": "省份—年度面板。以财产险赔付支出/上一年财产险保费收入为主结果，以省份当年与上一年p99极端降雨日数为解释变量，纳入省份和年份固定效应，按省份聚类并进行wild-cluster bootstrap。"
+  },
+  "design": {
+    "observation_unit": "省份—年度",
+    "outcome": "财产险赔付支出(t)/财产险保费收入(t-1)；它是滞后保费标准化的赔付支出，不是精算已发生损失率。",
+    "exposure": "省份日降水超过该省1981—2010年有降水日p99阈值的年度天数；当前版本为NASA POWER/MERRA-2城市点等权聚合，正式估计前须由ERA5-Land省域面积加权版本替代或验证。",
+    "estimand": "在省份固定效应和年份固定效应条件下，省内极端降雨日数变化与财产险赔付压力变化的关系；只有官方结果变量和独立天气来源核验后才作条件性因果解释。",
+    "time_scope": "完整输入为2007—2024；主样本为2008—2024（2007只提供滞后保费）。",
+    "geography": "31个省级行政区；冲击和结果在同一省份—年度层级匹配。",
+    "fixed_effects": [
+      "省份固定效应",
+      "年份固定效应"
+    ],
+    "cluster": [
+      "省份聚类",
+      "wild-cluster bootstrap（31个省级聚类）"
+    ],
+    "fallback_boundary": "若官方表无法验证财产险保费和赔付支出口径，或ERA5-Land/CMA不能形成完整省份—年度冲击面板，则停止本题；不把商业平台缓存文件或城市点天气版本包装成正式主结果。"
+  },
+  "thresholds": {
+    "final_observations_min": 527,
+    "independent_entities_min": 31,
+    "location_match_rate_min": 1.0,
+    "outcome_share_min": null,
+    "outcome_share_max": null,
+    "within_fe_identifying_observations_min": 527,
+    "manual_coding_checks_min": 3,
+    "misclassification_rate_max": 0.0
+  },
+  "variable_source_priority": [
+    {
+      "variable": "滞后保费标准化的财产险赔付支出",
+      "role": "outcome",
+      "authority_measurement": "省级财产险赔付支出(t)/财产险保费收入(t-1)；支付口径而非已发生损失口径。",
+      "preferred_source": "可追溯的《中国保险年鉴》或国家统计局省份—年度原表",
+      "fallback_sources": [
+        "本地f25缓存提取，仅作为逐年交叉核验前的路线诊断"
+      ],
+      "source_class": "official_open",
+      "unit_frequency_coverage": "省份—年度，目标2007—2024",
+      "key_and_cardinality": "省份名称 + 年份；一对一",
+      "equivalence_status": "pending",
+      "admissible_roles": [
+        "route_diagnostic"
+      ],
+      "verification_evidence": "02_data/raw/f25.省级保险收入和支出/省级保险收入和支出.dta；待至少三个官方原表年份逐字段核对。"
+    },
+    {
+      "variable": "省份年度极端降雨",
+      "role": "exposure",
+      "authority_measurement": "省份日降水超过本地历史湿日p99阈值的年度天数。",
+      "preferred_source": "ERA5-Land日降水，省域面积加权聚合",
+      "fallback_sources": [
+        "CMA长期站点日降水（独立稳健性）",
+        "NASA POWER/MERRA-2城市点等权聚合（路线诊断）"
+      ],
+      "source_class": "official_open",
+      "unit_frequency_coverage": "省份—日聚合至年度，1981—2025",
+      "key_and_cardinality": "省份名称 + 年份；一对一",
+      "equivalence_status": "partial",
+      "admissible_roles": [
+        "route_diagnostic",
+        "robustness"
+      ],
+      "verification_evidence": "02_data/processed/NASA_POWER_省级极端降雨暴露_1981_2025_v1/rain_provenance_manifest.json；当前不是省域面积加权。"
+    },
+    {
+      "variable": "企业气候风险文本测度",
+      "role": "excluded_cross_project",
+      "authority_measurement": "另一项企业言行一致研究",
+      "preferred_source": "不适用",
+      "fallback_sources": [],
+      "source_class": "derived_comparison",
+      "unit_frequency_coverage": "不适用",
+      "key_and_cardinality": "不适用",
+      "equivalence_status": "excluded_cross_project",
+      "admissible_roles": [],
+      "verification_evidence": "用户明确排除；不得进入本题。"
+    }
+  ],
+  "candidate_sources": [
+    {
+      "assessed_at": "2026-08-15T17:20:00+08:00",
+      "variable": "公司—省份年度财险保费与市场份额（独立扩展设计候选，不进入当前省份赔付压力主回归）",
+      "source": "CNRDS 保险统计（INSD）—各省、自治区、直辖市、计划单列市财产保险公司市场份额表",
+      "source_class": "licensed_primary",
+      "intended_role": "acquisition_screen_for_separate_company_province_design",
+      "construct_equivalence": "vendor_field_verified; subscription_coverage_pending",
+      "observation_unit": "保险公司—省级地区—年度",
+      "frequency": "年度",
+      "coverage": "门户显示开始于2005年；当前厦大页面仅提供2012年试用数据，完整可导出终点未核验",
+      "merge_key": "保险公司代码 + 地区 + 年份；预期一对一，待正式导出审计",
+      "verification_evidence": "Chrome 当前门户字段核验（2026-08-15）：年份、保险公司代码、保险公司名称、地区、保费（百万元）、占比（%）；页面显示试用数据2012年—2012年",
+      "note": "适合另立‘极端降雨与公司—省份区域承保重配’设计。未获得连续全期正式导出前，不得定义退出、合并到当前省份赔付压力面板，或进行公司层面回归。"
+    },
+    {
+      "assessed_at": "2026-08-15T17:20:00+08:00",
+      "variable": "公司—城市/省份年度财险保费、赔款及险种构成（独立扩展设计候选）",
+      "source": "CNRDS 保险统计（INSD）—各财产保险分公司业务统计表（地方版）",
+      "source_class": "licensed_primary",
+      "intended_role": "mechanism_and_measurement_crosscheck_for_separate_company_province_design",
+      "construct_equivalence": "vendor_field_verified; subscription_coverage_pending",
+      "observation_unit": "保险公司—省份—城市—年度",
+      "frequency": "年度",
+      "coverage": "门户显示开始于2005年；当前厦大页面仅提供2012年试用数据，完整可导出终点未核验",
+      "merge_key": "保险公司代码 + 省份 + 城市 + 年份；上卷到省份前须审计计划单列市与重复键",
+      "verification_evidence": "Chrome 当前门户字段核验（2026-08-15）：省份、城市、保险公司代码/名称、保费/赔款总额和十类险种、未决赔款、赔案件数、保险金额；页面显示试用数据2012年—2012年",
+      "note": "可以验证主表的保费、机制中的赔付与险种结构；不以未出现记录直接编码退出。"
+    },
+    {
+      "assessed_at": "2026-08-15T15:41:51+08:00",
+      "variable": "省级财产险保费和赔付支出",
+      "source": "本地f25省级保险收入和支出缓存文件（页面称来源为国家统计局）",
+      "source_class": "commercial_reseller",
+      "intended_role": "route_diagnostic",
+      "construct_equivalence": "partial",
+      "observation_unit": "省份—年度",
+      "frequency": "年度",
+      "coverage": "2007—2024，31省，558行",
+      "merge_key": "省份 + 年份，一对一",
+      "verification_evidence": "02_data/raw/f25.省级保险收入和支出/省级保险收入和支出.dta",
+      "note": "覆盖与字段满足路线诊断；在官方《中国保险年鉴》或国家统计局原表逐年交叉核验前，不能作为主结果的可追溯来源。"
+    },
+    {
+      "assessed_at": "2026-08-15T15:41:51+08:00",
+      "variable": "省份年度极端降雨",
+      "source": "NASA POWER Daily API / MERRA-2城市点等权省内聚合",
+      "source_class": "official_open",
+      "intended_role": "route_diagnostic",
+      "construct_equivalence": "partial",
+      "observation_unit": "省份—年度",
+      "frequency": "日度聚合年度",
+      "coverage": "1981—2025，31省",
+      "merge_key": "省份 + 年份，一对一",
+      "verification_evidence": "02_data/processed/NASA_POWER_省级极端降雨暴露_1981_2025_v1/rain_provenance_manifest.json",
+      "note": "时间覆盖和键已验证；但城市点等权不是正式的省域面积加权物理暴露。"
+    },
+    {
+      "assessed_at": "2026-08-15T16:46:23+08:00",
+      "variable": "公司—省份年度财险保费与市场份额（独立扩展设计候选）",
+      "source": "CNRDS 保险统计（INSD）—各省、自治区、直辖市、计划单列市财产保险公司市场份额表",
+      "source_class": "licensed_primary",
+      "intended_role": "route_diagnostic",
+      "construct_equivalence": "partial",
+      "observation_unit": "保险公司—省级地区—年度",
+      "frequency": "年度",
+      "coverage": "门户显示开始于2005年；当前账户仅展示2012年试用样本，完整导出覆盖待授权确认",
+      "merge_key": "保险公司代码 + 地区 + 年份；预期一对一，待正式导出审计",
+      "verification_evidence": "2026-08-15 Chrome 门户字段核验：年份、保险公司代码、保险公司名称、地区、保费（百万元）、占比（%）；当前页面明示试用数据仅2012年。",
+      "note": "数据合同已见 01_研究设计/公司—省份财险业务数据路线核验与下载单_2026-08-15.md。不得以试用样本定义退出或开始公司层面回归。"
+    },
+    {
+      "assessed_at": "2026-08-15T16:46:23+08:00",
+      "variable": "公司—城市/省份年度财险保费、赔款和险种构成（独立扩展设计候选）",
+      "source": "CNRDS 保险统计（INSD）—各财产保险分公司业务统计表（地方版）",
+      "source_class": "licensed_primary",
+      "intended_role": "route_diagnostic",
+      "construct_equivalence": "partial",
+      "observation_unit": "保险公司—省份—城市—年度",
+      "frequency": "年度",
+      "coverage": "门户显示开始于2005年；当前账户仅展示2012年试用样本，完整导出覆盖待授权确认",
+      "merge_key": "保险公司代码 + 省份 + 城市 + 年份；上卷省份前须审计计划单列市与重复键",
+      "verification_evidence": "2026-08-15 Chrome 门户字段核验：年份、省份、城市、保险公司代码/名称、保费/赔款总额及十类险种、未决赔款、赔案件数、保险金额；当前页面明示试用数据仅2012年。",
+      "note": "可用于市场份额表的口径核验与险种/赔付机制；不以记录缺失编码监管退出。"
+    }
+  ],
+  "public_replication_manifests": [],
+  "realized_metrics": {
+    "input_rows": 558,
+    "analytic_rows_expected": 527,
+    "provinces": 31,
+    "years_input": "2007—2024",
+    "years_analysis": "2008—2024",
+    "weather_merge_rate": 1.0,
+    "weather_within_province_unique_values_min": 5,
+    "outcome_within_province_unique_values_min": 18,
+    "status": "structure_audited_only; no regression estimated"
+  },
+  "decision": "acquire_to_resolve_specific_gap",
+  "binding_gaps": [
+    "本地f25缓存的官方来源、表名、字段、年份标签和数值尚未由至少三个《中国保险年鉴》或国家统计局原表交叉验证。",
+    "当前极端降雨为空间上城市点等权聚合；ERA5-Land省域面积加权和CMA独立来源尚未完成。",
+    "缺少一份可引用的官方灾情—保险赔付材料来完成Case的制度事实。",
+    "省级总量不能识别单家保险公司的承保、再保险或市场退出；这些问题不允许混入本题主结论。"
+  ],
+  "next_action": "先完成三年官方保险原表的逐字段交叉核验和ERA5-Land省域面积加权重构；两项完成前只允许生成路线诊断，禁止估计或解释回归。"
+}

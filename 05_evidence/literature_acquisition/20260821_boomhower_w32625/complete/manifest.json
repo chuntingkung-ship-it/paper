@@ -1,0 +1,26 @@
+[
+  {
+    "doi": "10.3386/w32625",
+    "published": "",
+    "title": "",
+    "status": "missing",
+    "file_status": "missing",
+    "standard_status": "unsupported_publisher",
+    "result_evidence": "not_verified",
+    "reason": "publisher_auto_inference_failed",
+    "pdf_path": "",
+    "pdf_url": "",
+    "diagnostic_path": "",
+    "next_action": "add_or_update_publisher_profile_before_retry",
+    "size_bytes": 0,
+    "text_length": 0,
+    "verified_match": false,
+    "publisher": "unknown",
+    "suggested_paths": [
+      "add_publisher_profile",
+      "oa_retry",
+      "library_resolver",
+      "ill_request"
+    ]
+  }
+]

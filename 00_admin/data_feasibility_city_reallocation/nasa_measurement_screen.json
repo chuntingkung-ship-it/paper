@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-08-20T21:36:00+08:00",
+  "title": "城市财险市场重配：NASA POWER 独立天气源检验",
+  "question": "在既定的公司—城市业务份额模型中，NASA POWER/MERRA-2 城市点位年度尾部降雨能否在相同控制、固定效应和共同支持样本下提供独立天气测度交叉验证？",
+  "cts": {
+    "case": "极端降雨导致可保财产损失并引发保险合同赔付，随后可能改变城市内保险公司之间的业务配置。",
+    "actors_and_consequence": "保险公司在灾后续保和承接风险时调整既有城市业务关系；风险承接能否集中于承受能力较强的公司是金融稳定问题。",
+    "theory": "若 ERA5-Land 的尾部降雨捕捉到真实局地物理风险，独立再分析产品的同一构念指标应在可比共同样本中呈现方向一致的关系；点位与面域聚合的空间代表性差异可能削弱其统计精度。",
+    "prediction": "NASA P99 的系数预期与 ERA5 主规格同向；不显著不改变 ERA5 主结果，但构成测度可迁移性的明确边界。",
+    "statistics": "公司—城市—年面板；以对数城市业务份额为结果，在完全相同的两期滞后控制、公司×城市/公司×年份/省份×年份固定效应和城市、公司双向聚类下，比较共同样本中的 ERA5 与 NASA 一期滞后 P99 系数。"
+  },
+  "design": {
+    "observation_unit": "持续观察到的保险公司—城市—年度业务关系",
+    "outcome": "ln(公司城市保费/城市观察到的财险保费)",
+    "exposure": "城市年度 P99 极端降雨日数的一期滞后；ERA5-Land 面域聚合为主，NASA POWER/MERRA-2 城市中心点为测度稳健性",
+    "estimand": "在锁定主规格中，独立天气产品是否复制主结论的方向和统计关系；不是对 NASA 点位测度的主因果估计。",
+    "time_scope": "2005—2024，取双方完整可匹配年份",
+    "geography": "中国地级市及直辖市，按省份+城市+年份一对一合并",
+    "fixed_effects": ["保险公司×城市", "保险公司×年份", "省份×年份"],
+    "cluster": ["城市", "保险公司"],
+    "fallback_boundary": "NASA 为城市点位而 ERA5 为城市面域聚合；若方向或显著性不能复现，保留其作为独立测度不一致的证据，论文只把 ERA5 结果表述为该面域测度下的发现，并继续寻找 CMA 日站数据。"
+  },
+  "thresholds": {
+    "final_observations_min": 65000,
+    "independent_entities_min": 80,
+    "location_match_rate_min": 0.90,
+    "outcome_share_min": 0.000001,
+    "outcome_share_max": 1.0,
+    "within_fe_identifying_observations_min": 65000,
+    "manual_coding_checks_min": 0,
+    "misclassification_rate_max": 0.0
+  },
+  "variable_source_priority": [
+    {
+      "variable": "城市 P99 极端降雨（主暴露）",
+      "role": "exposure",
+      "authority_measurement": "保险灾害文献使用物理灾害/降水的直接项解释保险人地区结果；Born & Viscusi (2006) 与 Jung et al. (2024) 的全文证据已归档。",
+      "preferred_source": "Copernicus ERA5-Land 日降水，项目按城市面域聚合",
+      "fallback_sources": ["CMA 日站降水的预注册城市—站点聚合", "NASA POWER/MERRA-2 城市中心点交叉测度"],
+      "source_class": "official_open",
+      "unit_frequency_coverage": "城市—日，聚合为城市—年，1981—2024",
+      "key_and_cardinality": "省份+城市+年份，一对一",
+      "equivalence_status": "verified",
+      "admissible_roles": ["main"],
+      "verification_evidence": "02_data/processed/ERA5_Land_城市极端降雨_1981_2024_v4/city_rain_provenance_manifest.json"
+    },
+    {
+      "variable": "NASA P99 极端降雨（独立比较）",
+      "role": "robustness",
+      "authority_measurement": "同一城市年度尾部降雨构念的独立来源比较，不替换主测度。",
+      "preferred_source": "NASA POWER Daily API PRECTOTCORR（MERRA-2）",
+      "fallback_sources": ["CMA 日站降水"],
+      "source_class": "official_open",
+      "unit_frequency_coverage": "城市中心点—日，聚合为城市—年，1981—2025",
+      "key_and_cardinality": "省份+城市+年份，一对一",
+      "equivalence_status": "partial",
+      "admissible_roles": ["robustness"],
+      "verification_evidence": "02_data/processed/NASA_POWER_城市极端降雨_1981_2025_v2/provenance_manifest.json"
+    }
+  ],
+  "candidate_sources": [
+    {
+      "variable": "L1_rain_p99",
+      "source": "Copernicus ERA5-Land daily total precipitation; project city polygon area aggregation v4",
+      "source_class": "official_open",
+      "intended_role": "main",
+      "construct_equivalence": "verified",
+      "observation_unit": "city-year, daily precipitation aggregated to city polygon and lagged one year",
+      "frequency": "daily raw; annual extreme-day count",
+      "coverage": "1981—2024; analysis 2005—2024",
+      "merge_key": "province+city+year, m:1",
+      "verification_evidence": "02_data/processed/ERA5_Land_城市极端降雨_1981_2024_v4/city_rain_provenance_manifest.json",
+      "note": "Frozen main exposure."
+    },
+    {
+      "variable": "L1_nasa_p99",
+      "source": "NASA POWER Daily API PRECTOTCORR; native MERRA-2",
+      "source_class": "official_open",
+      "intended_role": "robustness",
+      "construct_equivalence": "partial",
+      "observation_unit": "city-year, city-centroid daily precipitation and lagged one year",
+      "frequency": "daily raw; annual extreme-day count",
+      "coverage": "1981—2025; expected analysis 2005—2024",
+      "merge_key": "province+city+year, m:1",
+      "verification_evidence": "02_data/processed/NASA_POWER_城市极端降雨_1981_2025_v2/provenance_manifest.json",
+      "note": "Independent provider and grid construction, but point measurement is not polygon aggregation; robustness only."
+    }
+  ],
+  "public_replication_manifests": [],
+  "realized_metrics": {},
+  "decision": "acquire_to_resolve_specific_gap",
+  "binding_gaps": ["需要在完全相同主样本、控制与固定效应下执行 NASA 对比回归，并审计匹配率、样本年限、城市和公司数量与 FE 内变异。"],
+  "next_action": "运行 140_run_city_share_independent_weather_source.do，并将结果和样本指标写回本合同。"
+}
